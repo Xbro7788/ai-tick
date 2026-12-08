@@ -1,0 +1,1773 @@
+{
+ "updatedAt": "2026-12-08",
+ "note": "优先官方博客、更新日志与活动页；只有媒体或聚合站来源的条目标为「第三方佐证」或「小道消息」。",
+ "highlights": [
+  "Cursor 并入 Grok Build，编程助手格局生变",
+  "一周内 Qwen4-35B-A3B、MiniCPM5、MiniMax M4、Clipstral 接连开源",
+  "Qoder CN 的 MiniMax M4 免费 12-12 截止，硅基流动等 12-31 收口",
+  "小道消息：DeepSeek V5/V4.2、GLM-5.5、GPT-6.3 都在传，均无官方确认"
+ ],
+ "vendors": [
+  {
+   "id": "openai",
+   "name": "OpenAI",
+   "region": "海外",
+   "channels": [
+    [
+     "官方新闻",
+     "https://openai.com/news/"
+    ],
+    [
+     "更新日志",
+     "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
+    ],
+    [
+     "API 变更",
+     "https://platform.openai.com/docs/changelog"
+    ]
+   ]
+  },
+  {
+   "id": "google",
+   "name": "Google",
+   "region": "海外",
+   "channels": [
+    [
+     "官方博客",
+     "https://blog.google/technology/ai/"
+    ],
+    [
+     "API 更新日志",
+     "https://aistudio.google.com/docs/changelog"
+    ],
+    [
+     "定价",
+     "https://ai.google.dev/pricing"
+    ]
+   ]
+  },
+  {
+   "id": "anthropic",
+   "name": "Anthropic",
+   "region": "海外",
+   "channels": [
+    [
+     "官方新闻",
+     "https://www.anthropic.com/news"
+    ],
+    [
+     "更新日志",
+     "https://support.claude.com/en/articles/12138966-release-notes"
+    ]
+   ]
+  },
+  {
+   "id": "xai",
+   "name": "xAI",
+   "region": "海外",
+   "channels": [
+    [
+     "官方新闻",
+     "https://x.ai/news"
+    ],
+    [
+     "Grok Build",
+     "https://grok.com/news/cursor-is-now-grok-build"
+    ]
+   ]
+  },
+  {
+   "id": "meta",
+   "name": "Meta AI",
+   "region": "海外",
+   "channels": [
+    [
+     "官方博客",
+     "https://ai.meta.com/blog/"
+    ]
+   ]
+  },
+  {
+   "id": "mistral",
+   "name": "Mistral AI",
+   "region": "海外",
+   "channels": [
+    [
+     "官方新闻",
+     "https://mistral.ai/news"
+    ],
+    [
+     "发布记录",
+     "https://docs.mistral.ai/resources/release-notes/"
+    ]
+   ]
+  },
+  {
+   "id": "cohere",
+   "name": "Cohere",
+   "region": "海外",
+   "channels": [
+    [
+     "官方博客",
+     "https://cohere.com/blog"
+    ],
+    [
+     "变更日志",
+     "https://docs.cohere.com/changelog"
+    ]
+   ]
+  },
+  {
+   "id": "aws",
+   "name": "AWS",
+   "region": "海外",
+   "channels": [
+    [
+     "官方博客",
+     "https://aws.amazon.com/blogs/aws/"
+    ]
+   ]
+  },
+  {
+   "id": "microsoft",
+   "name": "Microsoft / GitHub",
+   "region": "海外",
+   "channels": [
+    [
+     "GitHub Changelog",
+     "https://github.blog/changelog/"
+    ]
+   ]
+  },
+  {
+   "id": "perplexity",
+   "name": "Perplexity",
+   "region": "海外",
+   "channels": [
+    [
+     "官方博客",
+     "https://www.perplexity.ai/hub/blog"
+    ]
+   ]
+  },
+  {
+   "id": "groq",
+   "name": "Groq",
+   "region": "海外",
+   "channels": [
+    [
+     "官方新闻",
+     "https://groq.com/news"
+    ],
+    [
+     "限流说明",
+     "https://console.groq.com/docs/rate-limits"
+    ]
+   ]
+  },
+  {
+   "id": "cerebras",
+   "name": "Cerebras",
+   "region": "海外",
+   "channels": [
+    [
+     "定价",
+     "https://www.cerebras.ai/pricing"
+    ]
+   ]
+  },
+  {
+   "id": "openrouter",
+   "name": "OpenRouter",
+   "region": "海外",
+   "channels": [
+    [
+     "模型列表",
+     "https://openrouter.ai/models"
+    ],
+    [
+     "定价",
+     "https://openrouter.ai/zh-CN/pricing"
+    ]
+   ]
+  },
+  {
+   "id": "windsurf",
+   "name": "Windsurf",
+   "region": "海外",
+   "channels": [
+    [
+     "用量说明",
+     "https://docs.windsurf.com/zh/windsurf/accounts/usage"
+    ]
+   ]
+  },
+  {
+   "id": "suno",
+   "name": "Suno",
+   "region": "海外",
+   "channels": [
+    [
+     "定价",
+     "https://suno.com/pricing"
+    ]
+   ]
+  },
+  {
+   "id": "notion",
+   "name": "Notion",
+   "region": "海外",
+   "channels": [
+    [
+     "AI 试用",
+     "https://www.notion.com/zh-cn/help/complimentary-ai-responses"
+    ]
+   ]
+  },
+  {
+   "id": "alibaba",
+   "name": "阿里通义",
+   "region": "国内",
+   "channels": [
+    [
+     "Qwen 博客",
+     "https://qwenlm.github.io/blog/"
+    ],
+    [
+     "百炼文档",
+     "https://help.aliyun.com/zh/model-studio/"
+    ],
+    [
+     "魔搭",
+     "https://modelscope.cn/"
+    ]
+   ]
+  },
+  {
+   "id": "bytedance",
+   "name": "字节豆包",
+   "region": "国内",
+   "channels": [
+    [
+     "模型发布公告",
+     "https://www.volcengine.com/docs/82379"
+    ],
+    [
+     "豆包",
+     "https://www.doubao.com/"
+    ]
+   ]
+  },
+  {
+   "id": "tencent",
+   "name": "腾讯",
+   "region": "国内",
+   "channels": [
+    [
+     "腾讯云",
+     "https://cloud.tencent.com/"
+    ],
+    [
+     "WorkBuddy",
+     "https://www.workbuddy.cn/"
+    ]
+   ]
+  },
+  {
+   "id": "baidu",
+   "name": "百度",
+   "region": "国内",
+   "channels": [
+    [
+     "千帆文档",
+     "https://cloud.baidu.com/"
+    ]
+   ]
+  },
+  {
+   "id": "zhipu",
+   "name": "智谱",
+   "region": "国内",
+   "channels": [
+    [
+     "发布记录",
+     "https://docs.bigmodel.cn/cn/update/new-releases"
+    ],
+    [
+     "开放平台",
+     "https://open.bigmodel.cn/"
+    ]
+   ]
+  },
+  {
+   "id": "deepseek",
+   "name": "DeepSeek",
+   "region": "国内",
+   "channels": [
+    [
+     "API 文档",
+     "https://api-docs.deepseek.com/"
+    ],
+    [
+     "GitHub",
+     "https://github.com/deepseek-ai"
+    ]
+   ]
+  },
+  {
+   "id": "moonshot",
+   "name": "Kimi（月之暗面）",
+   "region": "国内",
+   "channels": [
+    [
+     "官网资讯",
+     "https://www.kimi.com/news"
+    ],
+    [
+     "开放平台",
+     "https://platform.moonshot.cn/docs"
+    ]
+   ]
+  },
+  {
+   "id": "minimax",
+   "name": "MiniMax",
+   "region": "国内",
+   "channels": [
+    [
+     "开放平台",
+     "https://platform.minimaxi.com/docs"
+    ],
+    [
+     "官网",
+     "https://www.minimaxi.com/"
+    ]
+   ]
+  },
+  {
+   "id": "stepfun",
+   "name": "阶跃星辰",
+   "region": "国内",
+   "channels": [
+    [
+     "官网",
+     "https://www.stepfun.com/"
+    ]
+   ]
+  },
+  {
+   "id": "openbmb",
+   "name": "面壁智能",
+   "region": "国内",
+   "channels": [
+    [
+     "GitHub",
+     "https://github.com/OpenBMB"
+    ],
+    [
+     "魔搭",
+     "https://www.modelscope.cn/organization/OpenBMB"
+    ]
+   ]
+  },
+  {
+   "id": "ant",
+   "name": "蚂蚁",
+   "region": "国内",
+   "channels": [
+    [
+     "百灵文档",
+     "https://developer.ant-ling.com/"
+    ]
+   ]
+  },
+  {
+   "id": "iflytek",
+   "name": "讯飞",
+   "region": "国内",
+   "channels": [
+    [
+     "星火",
+     "https://xinghuo.xfyun.cn/"
+    ]
+   ]
+  },
+  {
+   "id": "siliconflow",
+   "name": "硅基流动",
+   "region": "国内",
+   "channels": [
+    [
+     "官网",
+     "https://cloud.siliconflow.cn/"
+    ],
+    [
+     "公告",
+     "https://cloud-rd.siliconflow.cn/"
+    ]
+   ]
+  },
+  {
+   "id": "trae",
+   "name": "TRAE",
+   "region": "国内",
+   "channels": [
+    [
+     "积分规则",
+     "https://docs.trae.cn/ide_plans-and-billing"
+    ]
+   ]
+  },
+  {
+   "id": "coze",
+   "name": "扣子",
+   "region": "国内",
+   "channels": [
+    [
+     "官方文档",
+     "https://docs.coze.cn/"
+    ]
+   ]
+  },
+  {
+   "id": "kuaishou",
+   "name": "可灵（快手）",
+   "region": "国内",
+   "channels": [
+    [
+     "可灵",
+     "https://klingai.kuaishou.com/"
+    ]
+   ]
+  },
+  {
+   "id": "scnet",
+   "name": "超算互联网",
+   "region": "国内",
+   "channels": [
+    [
+     "11.11 活动页",
+     "https://www.scnet.cn/home/subject/double11/index.html"
+    ]
+   ]
+  }
+ ],
+ "items": [
+  {
+   "id": "n1",
+   "board": "launch",
+   "vendor": "cohere",
+   "title": "Cohere Transcribe 2 / Nano 开放权重",
+   "summary": "2B 主模型与 450M Nano 版开放权重，主打远场语音识别。",
+   "date": "2026-12-07",
+   "type": "新模型",
+   "url": "https://cohere.com/blog/transcribe-2",
+   "source": "Cohere 官方博客",
+   "tier": "official"
+  },
+  {
+   "id": "n2",
+   "board": "launch",
+   "vendor": "minimax",
+   "title": "MiniMax 发布原生多模态旗舰 M4",
+   "summary": "2.74 万亿总参数、单 token 激活 660 亿，支持百万 token 上下文；官方称开源并在国产芯片上高效推理。",
+   "date": "2026-12-03",
+   "type": "新模型",
+   "url": "https://www.stdaily.com/web/gdxw/2026-12/04/content_624493.html",
+   "source": "科技日报",
+   "tier": "thirdparty",
+   "note": "多家主流媒体转述官方口径，未取到 MiniMax 官网公告直链。"
+  },
+  {
+   "id": "n3",
+   "board": "launch",
+   "vendor": "mistral",
+   "title": "Mistral 发布物理基础模型 Crashtral",
+   "summary": "面向整车碰撞仿真，数秒内以毫米级精度预测形变，属 Forged 系列。",
+   "date": "2026-12-03",
+   "type": "新模型",
+   "url": "https://technews.tw/2026/12/04/mistral-targets-automotive-sector-with-new-ai-crash-prediction-model",
+   "source": "科技新报",
+   "tier": "thirdparty",
+   "note": "此处引用媒体报道，Mistral 官网另有发布页。"
+  },
+  {
+   "id": "n4",
+   "board": "launch",
+   "vendor": "google",
+   "title": "Gemini 4 Live 上线 Live API",
+   "summary": "统一快速对话与后台深度推理，支持 2000+ 预设声音与声音复刻。",
+   "date": "2026-12-02",
+   "type": "新模型",
+   "url": "https://aistudio.google.com/docs/changelog",
+   "source": "Google AI Studio 官方更新日志",
+   "tier": "official"
+  },
+  {
+   "id": "n5",
+   "board": "launch",
+   "vendor": "stepfun",
+   "title": "阶跃星辰发布旗舰模型 Step 5",
+   "summary": "600B 稀疏 MoE，官方称综合智能与推理效率全面提升，权重后续开放。",
+   "date": "2026-12-01",
+   "type": "新模型",
+   "url": "https://www.stepfun.com/news/step-5",
+   "source": "阶跃星辰官网",
+   "tier": "official"
+  },
+  {
+   "id": "n6",
+   "board": "launch",
+   "vendor": "aws",
+   "title": "AWS 发布 Ergo 开放权重模型与 Greenlight",
+   "summary": "re:Invent 2026：Ergo 登陆 Bedrock；Greenlight 用于约束智能体不越界。",
+   "date": "2026-12-01",
+   "type": "新模型",
+   "url": "https://aws.amazon.com/blogs/aws/aws-builds-for-more-ambitious-agents/",
+   "source": "AWS 官方博客",
+   "tier": "official",
+   "note": "页面未标精确日期，按 re:Invent 会期（11-30 至 12-04）记为 12-01。"
+  },
+  {
+   "id": "n7",
+   "board": "launch",
+   "vendor": "zhipu",
+   "title": "智谱 GLM-5.4 旗舰模型上线",
+   "summary": "官方称是首个采用 Loop Transformer 架构的旗舰模型。",
+   "date": "2026-11-23",
+   "type": "新模型",
+   "url": "https://docs.bigmodel.cn/cn/update/new-releases",
+   "source": "智谱官方发布记录",
+   "tier": "official"
+  },
+  {
+   "id": "n8",
+   "board": "launch",
+   "vendor": "bytedance",
+   "title": "火山引擎发布豆包 Seed TTS 3.0",
+   "summary": "80+ 情感标签、声音复刻，支持百余种语言与 17 种中文方言。",
+   "date": "2026-12-01",
+   "type": "新模型",
+   "url": "https://www.cnr.cn/jy/gc/20261201/t20261201_527888780.shtml",
+   "source": "央广网",
+   "tier": "thirdparty",
+   "note": "未取到火山引擎官方公告页。"
+  },
+  {
+   "id": "n9",
+   "board": "launch",
+   "vendor": "bytedance",
+   "title": "即梦 AI 首发 Seed3D 3.0",
+   "summary": "最多 6 张多视角图生成带纹理 3D 模型，接入即梦画布。",
+   "date": "2026-12-02",
+   "type": "新功能",
+   "url": "https://finance.sina.com.cn/jjxw/2026-12-02/doc-inkatmfi2577693.shtml",
+   "source": "界面新闻（新浪财经转载）",
+   "tier": "thirdparty",
+   "note": "只有媒体转述，未找到官方页面。"
+  },
+  {
+   "id": "n10",
+   "board": "update",
+   "vendor": "google",
+   "title": "Gemini 4 支持 SSD 持久化隐式缓存",
+   "summary": "被驱逐的缓存前缀可加密存 SSD 12 小时，提高缓存命中率。",
+   "date": "2026-12-04",
+   "type": "新功能",
+   "url": "https://aistudio.google.com/docs/changelog",
+   "source": "Google AI Studio 官方更新日志",
+   "tier": "official"
+  },
+  {
+   "id": "n11",
+   "board": "update",
+   "vendor": "google",
+   "title": "Interactions API 可中途修改系统指令",
+   "summary": "公测 system_input：改指令与工具时不再让提示缓存失效。",
+   "date": "2026-12-03",
+   "type": "新功能",
+   "url": "https://aistudio.google.com/docs/changelog",
+   "source": "Google AI Studio 官方更新日志",
+   "tier": "official"
+  },
+  {
+   "id": "n12",
+   "board": "update",
+   "vendor": "mistral",
+   "title": "Mistral Workflows SDK v4",
+   "summary": "Mistral 工作流 SDK 升级到 v4。",
+   "date": "2026-12-03",
+   "type": "新版本",
+   "url": "https://docs.mistral.ai/resources/release-notes/2026-12-03-workflows-sdk-v4",
+   "source": "Mistral 官方发布记录",
+   "tier": "official"
+  },
+  {
+   "id": "n13",
+   "board": "update",
+   "vendor": "openai",
+   "title": "ChatGPT Dots 扩展到 Plus",
+   "summary": "Plus 全面开放，Pro 在 EEA、英国与瑞士可用。",
+   "date": "2026-12-02",
+   "type": "新功能",
+   "url": "https://openai.com/news/product-releases/",
+   "source": "OpenAI 官方产品发布页",
+   "tier": "official"
+  },
+  {
+   "id": "n14",
+   "board": "update",
+   "vendor": "zhipu",
+   "title": "GLM-5.4 按量 API 正式上线",
+   "summary": "支持图像、视频、文件输入与 1M 上下文，价格沿用 GLM-5.3。",
+   "date": "2026-12-02",
+   "type": "新功能",
+   "url": "https://docs.bigmodel.cn/cn/update/new-releases",
+   "source": "智谱官方发布记录",
+   "tier": "official"
+  },
+  {
+   "id": "n15",
+   "board": "update",
+   "vendor": "google",
+   "title": "Gemini 4 Argon 弃用并自动路由",
+   "summary": "12 月 15 日起不可选，API 请求自动转到 Gemini 4 Carbon。",
+   "date": "2026-12-01",
+   "type": "新功能",
+   "url": "https://aistudio.google.com/docs/changelog",
+   "source": "Google AI Studio 官方更新日志",
+   "tier": "official"
+  },
+  {
+   "id": "n16",
+   "board": "update",
+   "vendor": "anthropic",
+   "title": "Claude Managed Agents 上线 Bedrock",
+   "summary": "可在 Amazon Bedrock 上使用 Claude 托管智能体（beta）。",
+   "date": "2026-12-01",
+   "type": "新功能",
+   "url": "https://support.claude.com/en/articles/12138966-release-notes",
+   "source": "Claude 官方更新日志",
+   "tier": "official"
+  },
+  {
+   "id": "n17",
+   "board": "update",
+   "vendor": "openai",
+   "title": "GPT-6.2 进入 ChatGPT 聊天标签页",
+   "summary": "面向 Plus / Pro / Business / Enterprise 推送，针对复杂多步请求优化。",
+   "date": "2026-11-23",
+   "type": "新版本",
+   "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+   "source": "OpenAI 官方更新日志",
+   "tier": "official"
+  },
+  {
+   "id": "n18",
+   "board": "update",
+   "vendor": "aws",
+   "title": "Amazon Bedrock Gateway 预览版",
+   "summary": "统一治理模型请求，支持智能路由与成本管控。",
+   "date": "2026-12-01",
+   "type": "新功能",
+   "url": "https://aws.amazon.com/bedrock/gateway/",
+   "source": "AWS 官方产品页",
+   "tier": "official",
+   "note": "页面无精确日期，按 re:Invent 会期记为 12-01。"
+  },
+  {
+   "id": "n19",
+   "board": "oss",
+   "vendor": "ant",
+   "title": "蚂蚁 Ling-3.2-flash 开放权重",
+   "summary": "多模态 MoE 模型权重，MIT 许可，1M 上下文。",
+   "date": "2026-12-08",
+   "type": "开源",
+   "url": "https://agipulse.org/e/1165?lang=zh",
+   "source": "AGI Pulse（引 Ant Ling 官方 X）",
+   "tier": "thirdparty",
+   "note": "官方称 12-07（UTC）宣布，未取到官方仓库直链。"
+  },
+  {
+   "id": "n20",
+   "board": "oss",
+   "vendor": "alibaba",
+   "title": "Qwen4-35B-A3B 开源",
+   "summary": "35B 总参 / 激活 3B，原生多模态、百万上下文，Apache 2.0。",
+   "date": "2026-12-04",
+   "type": "开源",
+   "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+   "source": "Qwen 官方模型卡（Hugging Face）",
+   "tier": "official"
+  },
+  {
+   "id": "n21",
+   "board": "oss",
+   "vendor": "openbmb",
+   "title": "面壁 MiniCPM5-15B-A2.5B 开源",
+   "summary": "15B 总参 / 激活 2.5B，可在手机与 PC 本地运行。",
+   "date": "2026-12-04",
+   "type": "开源",
+   "url": "https://www.modelscope.cn/models/OpenBMB/MiniCPM5-15B-A2.5B-Midtrain",
+   "source": "OpenBMB 魔搭仓库",
+   "tier": "official",
+   "note": "日期以官方仓库更新时间为准。"
+  },
+  {
+   "id": "n22",
+   "board": "oss",
+   "vendor": "tencent",
+   "title": "腾讯混元开源 HyProver 数学推理框架",
+   "summary": "配套 HYM140 评测集：140 道开放数学题，公开 52 题完整推理链。",
+   "date": "2026-12-04",
+   "type": "开源",
+   "url": "https://pandaily.com/tencent-hy4-hym140-traces-hyprover",
+   "source": "Pandaily",
+   "tier": "thirdparty",
+   "note": "未取到混元官网公告直链。"
+  },
+  {
+   "id": "n23",
+   "board": "oss",
+   "vendor": "deepseek",
+   "title": "DeepSeek 开源昇腾生产级推理代码",
+   "summary": "DeepInfer：面向华为昇腾的生产级推理代码与部署问答文档。",
+   "date": "2026-12-01",
+   "type": "开源",
+   "url": "https://hwcomputing.csdn.net/6b12a056e5f4ca4eff9612ce.html",
+   "source": "鲲鹏昇腾开发者社区",
+   "tier": "thirdparty",
+   "note": "代码在 DeepSeek 官方 GitHub，未取到仓库直链。"
+  },
+  {
+   "id": "n24",
+   "board": "oss",
+   "vendor": "baidu",
+   "title": "百度开源文心 Unlimited SVG",
+   "summary": "约 0.5B 激活参数的小模型，把图片重绘为可编辑 SVG。",
+   "date": "2026-12-01",
+   "type": "开源",
+   "url": "https://www.cnstock.com/commonDetail/836145",
+   "source": "中国证券网",
+   "tier": "thirdparty",
+   "note": "据百度官方账号宣布，未取到官方仓库直链。"
+  },
+  {
+   "id": "n25",
+   "board": "oss",
+   "vendor": "mistral",
+   "title": "Mistral 开源多模态嵌入模型 Clipstral",
+   "summary": "1.2B 开放权重，图像、视频与多语文本统一向量空间，Apache 2.0。",
+   "date": "2026-11-30",
+   "type": "开源",
+   "url": "https://mistral.ai/news/mistral-multimodal-embed/",
+   "source": "Mistral 官方博客",
+   "tier": "official"
+  },
+  {
+   "id": "n26",
+   "board": "apps",
+   "vendor": "xai",
+   "title": "Cursor 并入 Grok Build",
+   "summary": "Cursor 与 SpaceXSI 的编程产品合并为 Grok Build，原有工作流兼容性待观察。",
+   "date": "2026-11-30",
+   "type": "新应用",
+   "url": "https://grok.com/news/cursor-is-now-grok-build",
+   "source": "Grok 官方 News",
+   "tier": "official"
+  },
+  {
+   "id": "n27",
+   "board": "apps",
+   "vendor": "moonshot",
+   "title": "Kimi 发布游戏开发与创意工作方案",
+   "summary": "基于 K3.1、Kimi Code / Work Agent 与 Unity、Unreal、Blender 插件。",
+   "date": "2026-12-04",
+   "type": "新应用",
+   "url": "https://www.kimi.com/news/kimi-game-solutions",
+   "source": "Kimi 官网资讯",
+   "tier": "official",
+   "note": "官网页未标发布日期，日期取自同期报道。"
+  },
+  {
+   "id": "n28",
+   "board": "apps",
+   "vendor": "perplexity",
+   "title": "Perplexity Agent API 推出 Code Mode",
+   "summary": "用并行脚本替代多次工具调用往返，降低调用成本。",
+   "date": "2026-12-02",
+   "type": "新功能",
+   "url": "https://www.perplexity.ai/hub/blog/introducing-code-mode-in-the-agent-api",
+   "source": "Perplexity 官方博客",
+   "tier": "official"
+  },
+  {
+   "id": "n29",
+   "board": "apps",
+   "vendor": "microsoft",
+   "title": "GitHub Copilot 新增 17 个连接器",
+   "summary": "基于 GitHub 验证 MCP，新增 Azure DevOps、Trello、Cypress 等，公开预览。",
+   "date": "2026-12-03",
+   "type": "新功能",
+   "url": "https://github.blog/changelog/2026-12-03-connect-azure-devops-trello-cypress-and-more-to-copilot",
+   "source": "GitHub 官方 Changelog",
+   "tier": "official"
+  },
+  {
+   "id": "n30",
+   "board": "apps",
+   "vendor": "anthropic",
+   "title": "Claude Security 插件自动分诊漏洞",
+   "summary": "分诊已有发现、分析仓库攻击面，并在 PR 中评审（beta）。",
+   "date": "2026-11-24",
+   "type": "新功能",
+   "url": "https://support.claude.com/en/articles/12138966-release-notes",
+   "source": "Claude 官方更新日志",
+   "tier": "official"
+  },
+  {
+   "id": "n31",
+   "board": "apps",
+   "vendor": "bytedance",
+   "title": "豆包工作「AI 同事」向企业开放",
+   "summary": "企业可在飞书创建共用 AI 智能体，以独立身份协作执行任务。",
+   "date": "2026-12-03",
+   "type": "新功能",
+   "url": "https://www.cnr.cn/mspd/jrhm/20261203/t20261203_527891413.shtml",
+   "source": "央广网",
+   "tier": "thirdparty",
+   "note": "未取到火山引擎官方公告页。"
+  },
+  {
+   "id": "o1",
+   "board": "free",
+   "vendor": "minimax",
+   "platform": "Qoder CN",
+   "title": "Qoder CN：MiniMax M4 限时免费",
+   "summary": "12-08 至 12-12，每日免费额度内 0 元调用 M4，超出部分按 2 折计费。",
+   "date": "2026-12-08",
+   "type": "限时免费",
+   "cat": "A",
+   "start": "2026-12-08",
+   "end": "2026-12-12",
+   "howTo": "在 Qoder CN 内直接使用，额度自动生效，无需兑换码。",
+   "condition": "新注册用户及已付费的个人用户",
+   "url": "https://docs.qoder.cn/en/events/minimax-m4-discount",
+   "source": "Qoder 官方文档",
+   "verifiedAt": "2026-12-08",
+   "tier": "official"
+  },
+  {
+   "id": "o2",
+   "board": "free",
+   "vendor": "google",
+   "title": "Gemini 3.8 Flash 等：付费层优惠价 12-31 截止",
+   "summary": "免费层仍然免费；付费层输入 $0.75、输出 $3.75 每百万 tokens，2027-01-01 起翻倍。",
+   "date": "2026-12-08",
+   "type": "限时优惠",
+   "cat": "A",
+   "start": "未知",
+   "end": "2026-12-31",
+   "howTo": "用 Google 账号开通 AI Studio 即可调用免费层。",
+   "condition": "开发者",
+   "url": "https://ai.google.dev/pricing",
+   "source": "Google AI Studio 官方定价页",
+   "verifiedAt": "2026-12-08",
+   "tier": "official",
+   "note": "这是付费层的限时优惠价，不代表免费层会取消。"
+  },
+  {
+   "id": "o3",
+   "board": "free",
+   "vendor": "perplexity",
+   "title": "Perplexity Comet：下载并搜索一次赠 1 个月 Pro",
+   "summary": "完成一次搜索即可获赠 1 个月 Pro 权益。",
+   "date": "2026-12-08",
+   "type": "限时免费",
+   "cat": "A",
+   "start": "未知",
+   "end": "未公布",
+   "howTo": "下载 Comet 浏览器，登录并完成一次搜索。",
+   "condition": "全体用户",
+   "url": "https://www.perplexity.ai/comet",
+   "source": "ZDNET 等报道",
+   "verifiedAt": "2026-12-08",
+   "tier": "thirdparty",
+   "note": "未找到官方活动页，结束时间未公布。"
+  },
+  {
+   "id": "o4",
+   "board": "free",
+   "vendor": "windsurf",
+   "title": "Windsurf：新用户 2 周 Pro 试用",
+   "summary": "含 100 次提示额度，每位新用户一次。",
+   "date": "2026-12-08",
+   "type": "免费试用",
+   "cat": "A",
+   "start": "长期",
+   "end": "长期",
+   "howTo": "注册 Windsurf 后按提示开启 Pro Trial。",
+   "condition": "新用户",
+   "url": "https://docs.windsurf.com/zh/windsurf/accounts/usage",
+   "source": "Windsurf 官方文档",
+   "verifiedAt": "2026-12-08",
+   "tier": "official"
+  },
+  {
+   "id": "o5",
+   "board": "free",
+   "vendor": "scnet",
+   "title": "超算互联网：0.1 元秒杀 5000 万 Tokens 量包",
+   "summary": "DeepSeek-V4.1-Flash-1017、GLM-5.3-Flash 各 5000 万 Tokens 量包，秒杀价 0.1 元。",
+   "date": "2026-12-08",
+   "type": "限时优惠",
+   "cat": "A",
+   "start": "未知",
+   "end": "2026-12-15",
+   "howTo": "在 11.11 活动页参与秒杀，每人限购 1 份。",
+   "condition": "新用户",
+   "url": "https://www.scnet.cn/home/subject/double11/index.html",
+   "source": "超算互联网官方活动页",
+   "verifiedAt": "2026-12-08",
+   "tier": "official",
+   "note": "活动页只写「截止到 12 月 15 日」，未给具体时刻。"
+  },
+  {
+   "id": "o6",
+   "board": "credits",
+   "vendor": "alibaba",
+   "platform": "阿里云百炼",
+   "title": "阿里云百炼：新人每模型约 100 万 Token",
+   "summary": "各模型新人免费额度约 100 万 Token，90 天有效。",
+   "date": "2026-12-08",
+   "type": "赠送额度",
+   "cat": "B",
+   "start": "长期",
+   "end": "长期",
+   "howTo": "实名认证后登录百炼控制台，系统自动发放。",
+   "condition": "新用户 / 开发者",
+   "url": "https://help.aliyun.com/zh/model-studio/new-free-quota",
+   "source": "阿里云官方文档",
+   "verifiedAt": "2026-12-08",
+   "tier": "official"
+  },
+  {
+   "id": "o7",
+   "board": "credits",
+   "vendor": "alibaba",
+   "platform": "阿里云百炼（新加坡）",
+   "title": "阿里云百炼（新加坡）：新人每模型约 100 万 Token",
+   "summary": "新加坡地域的新人免费额度，规则与中国站类似。",
+   "date": "2026-12-08",
+   "type": "赠送额度",
+   "cat": "B",
+   "start": "长期",
+   "end": "长期",
+   "howTo": "注册后开通 Model Studio 新加坡地域即自动到账。",
+   "condition": "新用户 / 开发者",
+   "url": "https://www.alibabacloud.com/help/en/model-studio/new-free-quota",
+   "source": "阿里云官方文档",
+   "verifiedAt": "2026-12-08",
+   "tier": "official"
+  },
+  {
+   "id": "o8",
+   "board": "credits",
+   "vendor": "baidu",
+   "platform": "百度千帆",
+   "title": "百度千帆：17 个模型各送 100 万 Tokens",
+   "summary": "首次访问千帆并同意协议即自动开通，额度 3 个月有效。",
+   "date": "2026-12-08",
+   "type": "赠送额度",
+   "cat": "B",
+   "start": "长期",
+   "end": "长期",
+   "howTo": "登录千帆控制台，同意协议后自动到账。",
+   "condition": "新用户 / 开发者",
+   "url": "https://ai.baidu.com/ai-doc/WENXINWORKSHOP/3mh3fw81w",
+   "source": "百度千帆官方文档",
+   "verifiedAt": "2026-12-08",
+   "tier": "official"
+  },
+  {
+   "id": "o9",
+   "board": "credits",
+   "vendor": "bytedance",
+   "platform": "火山方舟",
+   "title": "火山方舟：赠 50 万 Token 推理额度",
+   "summary": "未开通模型服务的账号可获 50 万 Token；建议开启「安心体验模式」防止超额扣费。",
+   "date": "2026-12-08",
+   "type": "赠送额度",
+   "cat": "B",
+   "start": "长期",
+   "end": "未公布",
+   "howTo": "控制台开通模型服务并开启安心体验模式。",
+   "condition": "新用户 / 开发者",
+   "url": "https://console.volcengine.com/ark/region:cn-beijing/docs/free-tokens-only-mode",
+   "source": "火山引擎官方文档",
+   "verifiedAt": "2026-12-08",
+   "tier": "official"
+  },
+  {
+   "id": "o10",
+   "board": "credits",
+   "vendor": "moonshot",
+   "platform": "Kimi 开放平台",
+   "title": "Kimi 开放平台：新用户 15 元代金券",
+   "summary": "国内手机号注册并实名后自动到账，3 个月有效，不能用于 K3。",
+   "date": "2026-12-08",
+   "type": "赠送额度",
+   "cat": "B",
+   "start": "长期",
+   "end": "长期",
+   "howTo": "注册并实名认证，券自动到账。",
+   "condition": "新用户",
+   "url": "https://www.kimi.com/help/kimi-api/api-free-trial",
+   "source": "Kimi 官方帮助中心",
+   "verifiedAt": "2026-12-08",
+   "tier": "official"
+  },
+  {
+   "id": "o11",
+   "board": "credits",
+   "vendor": "siliconflow",
+   "title": "硅基流动：实名领 16 元代金券，邀好友再得 16 元/人",
+   "summary": "认证专享礼页面可领 1 张 16 元通用代金券；推荐官计划每邀请 1 人再得 16 元。",
+   "date": "2026-12-08",
+   "type": "赠送额度",
+   "cat": "B",
+   "start": "未知",
+   "end": "2026-12-31",
+   "howTo": "活动中心 → 认证专享礼页面领取。",
+   "condition": "全体用户（需实名认证）",
+   "url": "https://cloud-rd.siliconflow.cn/developer-talk/od7wj9rr23p95uhihmhrombp",
+   "source": "硅基流动官方公告",
+   "verifiedAt": "2026-12-08",
+   "tier": "official"
+  },
+  {
+   "id": "o12",
+   "board": "credits",
+   "vendor": "tencent",
+   "platform": "腾讯云 TokenHub",
+   "title": "腾讯云 TokenHub：每模型 100 万 Tokens",
+   "summary": "语言与多模态模型各 100 万 Tokens，有效期 1 年。",
+   "date": "2026-12-08",
+   "type": "赠送额度",
+   "cat": "B",
+   "start": "长期",
+   "end": "未公布",
+   "howTo": "登录 TokenHub 实名开通后按新人包说明领取。",
+   "condition": "新用户 / 开发者",
+   "url": "https://cloud.tencent.com/document/product/1823/130053",
+   "source": "腾讯云官方文档",
+   "verifiedAt": "2026-12-08",
+   "tier": "official",
+   "note": "文档未明确新人包的截止日期。"
+  },
+  {
+   "id": "o13",
+   "board": "credits",
+   "vendor": "ant",
+   "platform": "蚂蚁百灵",
+   "title": "蚂蚁百灵：升级计费账户得 20 元券，每月 1 日再发 10 元",
+   "summary": "20 元 Token 消费券 60 天有效；之后每月 1 日自动到账 10 元抵扣券。",
+   "date": "2026-12-08",
+   "type": "赠送额度",
+   "cat": "B",
+   "start": "长期",
+   "end": "长期",
+   "howTo": "百灵控制台完成计费升级，券自动到账。",
+   "condition": "计费账户用户",
+   "url": "https://developer.ant-ling.com/zh-CN/docs/getting-started/changelog/billing-upgrade/",
+   "source": "蚂蚁百灵官方文档",
+   "verifiedAt": "2026-12-08",
+   "tier": "official"
+  },
+  {
+   "id": "o14",
+   "board": "credits",
+   "vendor": "zhipu",
+   "platform": "智谱开放平台",
+   "title": "智谱开放平台：新用户 2000 万 Tokens 体验包",
+   "summary": "注册登录后在控制台查看体验包；活动页标称最高 2 亿。",
+   "date": "2026-12-08",
+   "type": "赠送额度",
+   "cat": "B",
+   "start": "长期",
+   "end": "未知",
+   "howTo": "注册登录后于控制台查看体验包到账。",
+   "condition": "新用户",
+   "url": "https://open.bigmodel.cn/",
+   "source": "智谱开放平台官网",
+   "verifiedAt": "2026-12-08",
+   "tier": "thirdparty",
+   "note": "额度与有效期未见官方文档说明，以控制台显示为准。"
+  },
+  {
+   "id": "o15",
+   "board": "credits",
+   "vendor": "cerebras",
+   "title": "Cerebras：新用户一次性 $5 促销 credit",
+   "summary": "激活后 30 天到期，需绑定支付方式。",
+   "date": "2026-12-08",
+   "type": "赠送额度",
+   "cat": "B",
+   "start": "长期",
+   "end": "长期",
+   "howTo": "注册并添加支付方式后自动发放。",
+   "condition": "新用户",
+   "url": "https://www.cerebras.ai/pricing",
+   "source": "Cerebras 官方定价页",
+   "verifiedAt": "2026-12-08",
+   "tier": "official"
+  },
+  {
+   "id": "o16",
+   "board": "credits",
+   "vendor": "openai",
+   "title": "OpenAI：付费订阅每月发放 API credits",
+   "summary": "Pro / Business 订阅每月发放 API credits，Business 每个周期封顶 $500；Plus 与 Free 没有。",
+   "date": "2026-12-08",
+   "type": "赠送额度",
+   "cat": "B",
+   "start": "长期",
+   "end": "长期",
+   "howTo": "在 ChatGPT 订阅账单页激活 API credits 权益。",
+   "condition": "付费订阅用户",
+   "url": "https://help.openai.com/en/articles/20001626-api-credits-benefit-for-eligible-chatgpt-subscriptions",
+   "source": "OpenAI 帮助中心",
+   "verifiedAt": "2026-12-08",
+   "tier": "official"
+  },
+  {
+   "id": "o17",
+   "board": "credits",
+   "vendor": "anthropic",
+   "title": "Anthropic：Max / Ultra / Team 每月发放 API credits",
+   "summary": "订阅账单页可申领月度 credits。",
+   "date": "2026-12-08",
+   "type": "赠送额度",
+   "cat": "B",
+   "start": "长期",
+   "end": "长期",
+   "howTo": "在 Claude 订阅账单页申领。",
+   "condition": "付费订阅用户",
+   "url": "https://support.claude.com/en/articles/17154008-monthly-api-credits-for-max-ultra-and-team-plans",
+   "source": "Claude 帮助中心",
+   "verifiedAt": "2026-12-08",
+   "tier": "official"
+  },
+  {
+   "id": "o18",
+   "board": "credits",
+   "vendor": "google",
+   "title": "Google AI Studio：付费层每月 5000 次 grounding 免费",
+   "summary": "付费层每月 5000 次 Search / Maps grounding 请求免费。",
+   "date": "2026-12-08",
+   "type": "赠送额度",
+   "cat": "B",
+   "start": "长期",
+   "end": "长期",
+   "howTo": "付费层内启用 Search / Maps grounding。",
+   "condition": "开发者",
+   "url": "https://ai.google.dev/pricing",
+   "source": "Google AI Studio 官方定价页",
+   "verifiedAt": "2026-12-08",
+   "tier": "official"
+  },
+  {
+   "id": "o19",
+   "board": "credits",
+   "vendor": "scnet",
+   "title": "超算互联网：新用户 1 亿 Tokens 量包",
+   "summary": "注册并登录客户端，在「新人专享」入口领取。",
+   "date": "2026-12-08",
+   "type": "赠送额度",
+   "cat": "B",
+   "start": "未知",
+   "end": "未公布",
+   "howTo": "注册账号 → 下载登录客户端 → 新人专享入口领取。",
+   "condition": "新用户 / 开发者",
+   "url": "https://www.scnet.cn/home/subject/double11/index.html",
+   "source": "超算互联网官方活动页",
+   "verifiedAt": "2026-12-08",
+   "tier": "official",
+   "note": "活动页未标注该礼包的截止日期。"
+  },
+  {
+   "id": "o20",
+   "board": "credits",
+   "vendor": "tencent",
+   "platform": "微信",
+   "title": "微信「AI 小程序成长计划」：10 亿 Token + 10 万张生图",
+   "summary": "报名即送额度，面向小程序开发者。",
+   "date": "2026-12-08",
+   "type": "赠送额度",
+   "cat": "B",
+   "start": "2026-01-01",
+   "end": "2026-12-31",
+   "howTo": "微信小程序后台成长计划页面报名。",
+   "condition": "小程序开发者",
+   "url": "https://51allai.com/posts/2026/11/wechat-mini-program-growth",
+   "source": "聚合报道（引微信官方计划）",
+   "verifiedAt": "2026-12-08",
+   "tier": "rumor",
+   "note": "未找到微信官方活动页，来源为聚合站。"
+  },
+  {
+   "id": "o21",
+   "board": "credits",
+   "vendor": "trae",
+   "title": "TRAE：每日签到 100 积分，新用户再送 1500 积分",
+   "summary": "签到积分 31 个自然日有效；每成功邀请 1 人，双方各得 500 积分。",
+   "date": "2026-12-08",
+   "type": "签到积分",
+   "cat": "C",
+   "start": "长期",
+   "end": "长期",
+   "howTo": "TRAE 内点头像 → 菜单中的签到按钮。",
+   "condition": "全体用户",
+   "url": "https://docs.trae.cn/ide_plans-and-billing",
+   "source": "TRAE 官方文档",
+   "verifiedAt": "2026-12-08",
+   "tier": "official"
+  },
+  {
+   "id": "o22",
+   "board": "credits",
+   "vendor": "coze",
+   "title": "扣子：每日登录发 1500 积分",
+   "summary": "积分 1 天有效；扣子将于 12 月 11 日起更名为 TRAE 轻量版。",
+   "date": "2026-12-08",
+   "type": "签到积分",
+   "cat": "C",
+   "start": "长期",
+   "end": "长期",
+   "howTo": "登录扣子即发放，也可参加站内活动领积分。",
+   "condition": "全体用户",
+   "url": "https://docs.coze.cn/guides/20260119_coze_premium_upgraded",
+   "source": "扣子官方文档",
+   "verifiedAt": "2026-12-08",
+   "tier": "official"
+  },
+  {
+   "id": "o23",
+   "board": "credits",
+   "vendor": "suno",
+   "title": "Suno：免费版每日 50 song credits",
+   "summary": "每日自动发放，可用于生成歌曲。",
+   "date": "2026-12-08",
+   "type": "签到积分",
+   "cat": "C",
+   "start": "长期",
+   "end": "长期",
+   "howTo": "注册 suno.com 后每日自动发放。",
+   "condition": "全体用户",
+   "url": "https://suno.com/pricing",
+   "source": "Suno 官方定价页",
+   "verifiedAt": "2026-12-08",
+   "tier": "official"
+  },
+  {
+   "id": "o24",
+   "board": "credits",
+   "vendor": "tencent",
+   "platform": "WorkBuddy",
+   "title": "腾讯 WorkBuddy：每日签到 100 积分，公测送 5000 Credits",
+   "summary": "公测期无门槛赠送 5000 Credits。",
+   "date": "2026-12-08",
+   "type": "签到积分",
+   "cat": "C",
+   "start": "长期",
+   "end": "长期",
+   "howTo": "WorkBuddy 客户端内签到领取。",
+   "condition": "国内版全体用户",
+   "url": "https://www.workbuddy.cn/",
+   "source": "界面新闻等报道",
+   "verifiedAt": "2026-12-08",
+   "tier": "thirdparty",
+   "note": "官网活动页无法直接抓取，权益以客户端内显示为准。"
+  },
+  {
+   "id": "o25",
+   "board": "credits",
+   "vendor": "moonshot",
+   "platform": "Kimi 个人版",
+   "title": "Kimi 个人版：免费账号每月 1 次深度研究、3 次 OKComputer、3 次 PPT",
+   "summary": "免费账号的月度次数上限，超额需订阅。",
+   "date": "2026-12-08",
+   "type": "签到积分",
+   "cat": "C",
+   "start": "长期",
+   "end": "长期",
+   "howTo": "Kimi App 免费账号直接使用。",
+   "condition": "全体用户",
+   "url": "https://www.kimi.com/",
+   "source": "界面新闻",
+   "verifiedAt": "2026-12-08",
+   "tier": "thirdparty"
+  },
+  {
+   "id": "o26",
+   "board": "credits",
+   "vendor": "kuaishou",
+   "title": "可灵 AI：非会员每日 66 积分",
+   "summary": "生成限 720p 并带水印。",
+   "date": "2026-12-08",
+   "type": "签到积分",
+   "cat": "C",
+   "start": "长期",
+   "end": "长期",
+   "howTo": "注册后每日自动发放。",
+   "condition": "全体用户",
+   "url": "https://klingai.kuaishou.com/",
+   "source": "界面新闻",
+   "verifiedAt": "2026-12-08",
+   "tier": "thirdparty"
+  },
+  {
+   "id": "o27",
+   "board": "credits",
+   "vendor": "alibaba",
+   "platform": "千问办公",
+   "title": "千问办公：注册送 2000 积分，每日登录再领",
+   "summary": "积分可用于办公套件内的 AI 功能。",
+   "date": "2026-12-08",
+   "type": "签到积分",
+   "cat": "C",
+   "start": "长期",
+   "end": "长期",
+   "howTo": "千问办公注册并每日登录领取。",
+   "condition": "全体用户",
+   "url": "https://www.qianwen.com/",
+   "source": "界面新闻",
+   "verifiedAt": "2026-12-08",
+   "tier": "thirdparty",
+   "note": "额度数字来自媒体报道，以客户端为准。"
+  },
+  {
+   "id": "o28",
+   "board": "credits",
+   "vendor": "baidu",
+   "platform": "文心一言",
+   "title": "文心一言：免费版每日 50 次对话",
+   "summary": "免费账号的每日对话上限。",
+   "date": "2026-12-08",
+   "type": "签到积分",
+   "cat": "C",
+   "start": "长期",
+   "end": "长期",
+   "howTo": "登录文心一言即可免费对话。",
+   "condition": "全体用户",
+   "url": "https://yiyan.baidu.com/",
+   "source": "界面新闻",
+   "verifiedAt": "2026-12-08",
+   "tier": "thirdparty",
+   "note": "入口域名以官方为准。"
+  },
+  {
+   "id": "o29",
+   "board": "credits",
+   "vendor": "moonshot",
+   "platform": "Kimi for Science",
+   "title": "Kimi for Science：入选项目最高 $20,000 API credits",
+   "summary": "面向自然科学、工程与交叉学科研究者，约合 70 亿 tokens，另含技术支持与新模型早期访问。",
+   "date": "2026-12-08",
+   "type": "赠送额度",
+   "cat": "B",
+   "start": "未知",
+   "end": "未公布",
+   "howTo": "在官网填写研究背景、数据来源与使用计划后提交申请。",
+   "condition": "研究者 / 科研团队",
+   "url": "https://www.kimi.ai/news/kimi-for-science-program",
+   "source": "Kimi 官网",
+   "verifiedAt": "2026-12-08",
+   "tier": "official",
+   "note": "有报道称首期 12 月 8 日截止，但官网页面未标注截止日期，以申请页为准。"
+  },
+  {
+   "id": "o30",
+   "board": "longterm",
+   "vendor": "microsoft",
+   "platform": "GitHub Copilot",
+   "title": "GitHub Copilot Free：每月 2000 次补全 + 50 次对话",
+   "summary": "无需信用卡。",
+   "date": "2026-12-08",
+   "type": "免费档",
+   "cat": "D",
+   "start": "长期",
+   "end": "长期",
+   "howTo": "在 GitHub 设置中启用 Copilot Free。",
+   "condition": "全体用户",
+   "url": "https://docs.github.com/en/copilot/get-started/plans",
+   "source": "GitHub 官方文档",
+   "verifiedAt": "2026-12-08",
+   "tier": "official"
+  },
+  {
+   "id": "o31",
+   "board": "longterm",
+   "vendor": "windsurf",
+   "title": "Windsurf Free：每月 25 次提示额度",
+   "summary": "免费方案的月度额度。",
+   "date": "2026-12-08",
+   "type": "免费档",
+   "cat": "D",
+   "start": "长期",
+   "end": "长期",
+   "howTo": "注册 Windsurf 自动获得每月免费额度。",
+   "condition": "全体用户",
+   "url": "https://docs.windsurf.com/zh/windsurf/accounts/usage",
+   "source": "Windsurf 官方文档",
+   "verifiedAt": "2026-12-08",
+   "tier": "official"
+  },
+  {
+   "id": "o32",
+   "board": "longterm",
+   "vendor": "xai",
+   "platform": "Cursor",
+   "title": "Cursor Hobby 免费档",
+   "summary": "含有限的 Agent 请求，无需信用卡；Cursor 已并入 Grok Build，免费档以官网为准。",
+   "date": "2026-12-08",
+   "type": "免费档",
+   "cat": "D",
+   "start": "长期",
+   "end": "长期",
+   "howTo": "在 cursor.com 注册即用 Hobby 档。",
+   "condition": "全体用户",
+   "url": "https://www.cursor.com/pricing",
+   "source": "Cursor 官方定价页",
+   "verifiedAt": "2026-12-08",
+   "tier": "official"
+  },
+  {
+   "id": "o33",
+   "board": "longterm",
+   "vendor": "notion",
+   "title": "Notion AI：免费版与 Plus 版赠试用额度",
+   "summary": "赠送的 AI 回复次数，用完需订阅。",
+   "date": "2026-12-08",
+   "type": "免费档",
+   "cat": "D",
+   "start": "长期",
+   "end": "长期",
+   "howTo": "在 Notion 内开启 AI 试用。",
+   "condition": "全体用户",
+   "url": "https://www.notion.com/zh-cn/help/complimentary-ai-responses",
+   "source": "Notion 官方帮助中心",
+   "verifiedAt": "2026-12-08",
+   "tier": "official"
+  },
+  {
+   "id": "o34",
+   "board": "longterm",
+   "vendor": "anthropic",
+   "title": "Claude 免费版：限额内免费对话",
+   "summary": "每 5 小时与每周有用量上限。",
+   "date": "2026-12-08",
+   "type": "免费档",
+   "cat": "D",
+   "start": "长期",
+   "end": "长期",
+   "howTo": "注册 claude.ai 免费账号直接使用。",
+   "condition": "全体用户",
+   "url": "https://claude.com/pricing",
+   "source": "Anthropic 官方定价页",
+   "verifiedAt": "2026-12-08",
+   "tier": "official"
+  },
+  {
+   "id": "o35",
+   "board": "longterm",
+   "vendor": "openrouter",
+   "title": "OpenRouter Free 档：25+ 免费模型，平台费 0",
+   "summary": "带 :free 后缀的模型可免费调用。",
+   "date": "2026-12-08",
+   "type": "免费档",
+   "cat": "D",
+   "start": "长期",
+   "end": "长期",
+   "howTo": "注册后选择带 :free 后缀的模型调用。",
+   "condition": "全体用户",
+   "url": "https://openrouter.ai/zh-CN/pricing",
+   "source": "OpenRouter 官方定价页",
+   "verifiedAt": "2026-12-08",
+   "tier": "official"
+  },
+  {
+   "id": "o36",
+   "board": "longterm",
+   "vendor": "bytedance",
+   "title": "豆包：基础功能长期免费",
+   "summary": "官方曾发文承诺基础功能免费。",
+   "date": "2026-12-08",
+   "type": "免费档",
+   "cat": "D",
+   "start": "长期",
+   "end": "长期",
+   "howTo": "注册后直接免费对话。",
+   "condition": "全体用户",
+   "url": "https://www.doubao.com/",
+   "source": "界面新闻（引豆包官方公告）",
+   "verifiedAt": "2026-12-08",
+   "tier": "thirdparty"
+  },
+  {
+   "id": "o37",
+   "board": "longterm",
+   "vendor": "deepseek",
+   "title": "DeepSeek：基础对话免费",
+   "summary": "2026-11-15 起限制 7 天活跃长对话。",
+   "date": "2026-12-08",
+   "type": "免费档",
+   "cat": "D",
+   "start": "长期",
+   "end": "长期",
+   "howTo": "注册即用。",
+   "condition": "全体用户",
+   "url": "https://chat.deepseek.com/",
+   "source": "界面新闻",
+   "verifiedAt": "2026-12-08",
+   "tier": "thirdparty"
+  },
+  {
+   "id": "o38",
+   "board": "longterm",
+   "vendor": "google",
+   "platform": "Gemini App",
+   "title": "Gemini App：免费档仅剩 Flash-Lite",
+   "summary": "2026-10-09 起免费账号只能选 Flash-Lite。",
+   "date": "2026-12-08",
+   "type": "免费档",
+   "cat": "D",
+   "start": "长期",
+   "end": "长期",
+   "howTo": "用免费账号选 Flash-Lite。",
+   "condition": "全体用户",
+   "url": "https://gemini.google.com/",
+   "source": "界面新闻",
+   "verifiedAt": "2026-12-08",
+   "tier": "thirdparty"
+  },
+  {
+   "id": "o39",
+   "board": "longterm",
+   "vendor": "alibaba",
+   "platform": "魔搭 ModelScope",
+   "title": "魔搭 ModelScope：注册即享每日免费 API 调用",
+   "summary": "另有无限存储与生图训练权益。",
+   "date": "2026-12-08",
+   "type": "免费档",
+   "cat": "D",
+   "start": "长期",
+   "end": "长期",
+   "howTo": "注册账号后直接使用。",
+   "condition": "全体开发者",
+   "url": "https://modelscope.ai/posts/434366",
+   "source": "ModelScope 官方页",
+   "verifiedAt": "2026-12-08",
+   "tier": "official"
+  },
+  {
+   "id": "o40",
+   "board": "longterm",
+   "vendor": "groq",
+   "title": "Groq：免费层速率限制内免费调用",
+   "summary": "无需绑卡。",
+   "date": "2026-12-08",
+   "type": "免费档",
+   "cat": "D",
+   "start": "长期",
+   "end": "长期",
+   "howTo": "注册 Groq Console 取 API Key 直接调用。",
+   "condition": "全体开发者",
+   "url": "https://console.groq.com/docs/rate-limits",
+   "source": "Groq 官方文档",
+   "verifiedAt": "2026-12-08",
+   "tier": "official"
+  },
+  {
+   "id": "x1",
+   "board": "credits",
+   "vendor": "iflytek",
+   "platform": "讯飞星火",
+   "title": "讯飞星火 Spark-X2.6：10 亿 Tokens 体验包",
+   "summary": "1024 开发者节发放的体验包。",
+   "date": "2026-12-08",
+   "type": "赠送额度",
+   "cat": "B",
+   "start": "2026-10-24",
+   "end": "2026-11-24",
+   "expired": true,
+   "howTo": "讯飞开放平台 → 星辰 MaaS 活动页实名领取。",
+   "condition": "全体用户（需实名）",
+   "url": "https://xinghuo.xfyun.cn/sparkapi",
+   "source": "第三方报道",
+   "verifiedAt": "2026-12-08",
+   "tier": "thirdparty",
+   "note": "官方活动页未被索引，额度与截止日以官方为准。"
+  },
+  {
+   "id": "x2",
+   "board": "credits",
+   "vendor": "scnet",
+   "title": "超算互联网 AI4S：1 亿词元应用额度",
+   "summary": "面向科学计算智能体应用的新用户额度。",
+   "date": "2026-12-08",
+   "type": "赠送额度",
+   "cat": "B",
+   "start": "2026-11-10",
+   "end": "2026-11-30",
+   "expired": true,
+   "howTo": "注册账号后按活动说明申领。",
+   "condition": "新用户 / 科研用户",
+   "url": "https://pc.bjd.com.cn/detail?id=s6af308e5e4b039a8e2f37110",
+   "source": "北京日报网",
+   "verifiedAt": "2026-12-08",
+   "tier": "thirdparty"
+  },
+  {
+   "id": "r1",
+   "board": "rumor",
+   "vendor": "deepseek",
+   "rumor": true,
+   "title": "传闻：DeepSeek 将发 V5 或 V4.2",
+   "summary": "编程平台 Command Code 只发了五个字「V5 or V4.2」，引发猜测；官方没有任何 V5 / V4.2 公告。",
+   "date": "2026-12-07",
+   "type": "传闻",
+   "url": "https://news.qq.com/rain/a/20261207A0AVEC00",
+   "source": "腾讯新闻 · 扬子晚报",
+   "tier": "rumor",
+   "note": "暂无官方回应。社区流传的「知识库截止 2026 年 2 月」截图已被证伪：现役 V4.1 本就是这个截止时间。"
+  },
+  {
+   "id": "r2",
+   "board": "rumor",
+   "vendor": "openai",
+   "rumor": true,
+   "title": "传闻：OpenAI 正测试 GPT-6.3「Work 模式」",
+   "summary": "X 账号 @TokenGremlin 12 月 5 日发帖判断，没有模型卡、定价与日期。",
+   "date": "2026-12-05",
+   "type": "传闻",
+   "url": "https://moyi-api.com/blogs/gpt-6-3",
+   "source": "Moyi API 博客（转述 X 帖）",
+   "tier": "rumor",
+   "note": "单一来源，经 API 中转站转述，无官方回应。"
+  },
+  {
+   "id": "r3",
+   "board": "rumor",
+   "vendor": "xai",
+   "rumor": true,
+   "title": "传闻：Grok 4.8 已进 beta，Grok 5 仍无模型卡",
+   "summary": "马斯克称有多个变体在跑；xAI 官方文档 12 月 3 日仍只列到 grok-4.7。",
+   "date": "2026-12-03",
+   "type": "传闻",
+   "url": "https://reapi.ai/zh/resources/grok-5-release-date",
+   "source": "reAPI",
+   "tier": "rumor",
+   "note": "xAI 未公布模型卡、定价与发布日期。"
+  },
+  {
+   "id": "r4",
+   "board": "rumor",
+   "vendor": "google",
+   "rumor": true,
+   "title": "传闻：Gemini 5 Krypton 跑分 AA 69 分（已证伪）",
+   "summary": "12 月 2 日起截图在 X 与 Reddit 流传；12 月 7 日核查 Artificial Analysis 榜单并无此项，最高是 Claude Fable 5.2 的 65 分。",
+   "date": "2026-12-02",
+   "type": "传闻",
+   "url": "https://reapi.ai/resources/gemini-5-krypton",
+   "source": "reAPI（转述截图）",
+   "tier": "rumor",
+   "note": "已证伪：Google 无公告、模型卡、API 标识或定价，榜单查无此模型。"
+  },
+  {
+   "id": "r5",
+   "board": "rumor",
+   "vendor": "openai",
+   "rumor": true,
+   "title": "传闻：OpenAI 秘密预训练 10T 参数模型「Bel」",
+   "summary": "被称为 GPT-6 之后的 AGI 基座，日期与参数都没有实据。",
+   "date": "2026-12-02",
+   "type": "传闻",
+   "url": "https://aitop.news/item/65978",
+   "source": "AITOP（转述 X 清单）",
+   "tier": "rumor",
+   "note": "原始信源不明，仅中文聚合站流传，无官方回应。"
+  },
+  {
+   "id": "r6",
+   "board": "rumor",
+   "vendor": "anthropic",
+   "rumor": true,
+   "title": "传闻：Claude Opus 5.6 已灰度路由",
+   "summary": "单一 Threads 帖称比 5.5 快一倍、首 token 1–1.5 秒、效率提升约三成。",
+   "date": "2026-11-30",
+   "type": "传闻",
+   "url": "https://theaiuniversity.online/blog/claude-opus-5-6-rumors-leaked-benchmarks",
+   "source": "The AI University（转 Threads 帖）",
+   "tier": "rumor",
+   "note": "官方只确认过下一代模型训练推迟，未提 Opus 5.6。"
+  },
+  {
+   "id": "r7",
+   "board": "rumor",
+   "vendor": "openai",
+   "rumor": true,
+   "title": "传闻：ChatGPT 与 Codex 额度 12 月起合并计量",
+   "summary": "称 Chat 与 Work 并入主界面、共享同一用量池。",
+   "date": "2026-11-25",
+   "type": "传闻",
+   "url": "https://www.openai-hub.com/news/3010",
+   "source": "openai-hub.com",
+   "tier": "rumor",
+   "note": "官方未发公告，具体日期未确认。"
+  },
+  {
+   "id": "r8",
+   "board": "rumor",
+   "vendor": "zhipu",
+   "rumor": true,
+   "title": "传闻：GLM-5.5 约 3 万亿参数，年底前发布",
+   "summary": "源自券商调研纪要与路演口径，官方未发模型卡；参数说法在 2 万亿到 3.5 万亿之间。",
+   "date": "2026-11-23",
+   "type": "传闻",
+   "url": "https://finance.eastmoney.com/a/202611233937252774.html",
+   "source": "财联社 · 第一财经（东方财富转载）",
+   "tier": "thirdparty",
+   "note": "主流媒体报道，但智谱未正式发布。"
+  },
+  {
+   "id": "r9",
+   "board": "rumor",
+   "vendor": "google",
+   "rumor": true,
+   "title": "传闻：Gemini 订阅 12 月 2 日接入第三方编程工具",
+   "summary": "Gemini 负责人 Logan Kilpatrick 在 X 给出时间点；首批工具名单与扣额规则未公布。",
+   "date": "2026-11-20",
+   "type": "传闻",
+   "url": "https://m.mozhenzhen.com/news/google-gemini-subscription-third-party-harness-dec2-20261121",
+   "source": "模真真（转述 X 帖）",
+   "tier": "thirdparty",
+   "note": "时间点由官方人员口头确认，细则未公布。"
+  }
+ ],
+ "generatedAt": "2026-12-08T22:02:44+08:00",
+ "skipped": [
+  {
+   "source": "perplexity.ai/hub/blog",
+   "reason": "HTTP 403，站点拦截抓取"
+  },
+  {
+   "source": "klingai.kuaishou.com",
+   "reason": "HTTP 405，站点拦截抓取"
+  },
+  {
+   "source": "yiyan.baidu.com",
+   "reason": "HTTP 404，页面路径已失效"
+  }
+ ]
+}

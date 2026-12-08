@@ -561,6 +561,9 @@ section{scroll-margin-top:84px}
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7.5" height="7.5" rx="2.2"/><rect x="13" y="3.5" width="7.5" height="7.5" rx="2.2"/><rect x="3.5" y="13" width="7.5" height="7.5" rx="2.2"/><rect x="13" y="13" width="7.5" height="7.5" rx="2.2"/></svg>
         <span>拼图库</span>
       </button>
+      <button class="icon-btn" id="btnHistory" type="button" data-act="history" aria-label="观看记录" title="观看记录">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v4.6h4.6"/><path d="M12 7.5V12l3 2"/></svg>
+      </button>
       <button class="icon-btn" id="btnTheme" type="button" aria-label="切换深浅色">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.2 8.2 0 1 0 10.2 10.2z"/></svg>
       </button>
@@ -845,6 +848,7 @@ const icon = (n, cls) => '<svg' + (cls ? ' class="' + cls + '"' : '') + ' viewBo
 
 /* ================= 常量 ================= */
 const STORE_KEY = 'ai-puzzle.v1';
+const DATA_URL = (typeof window !== 'undefined' && window.AI_TICK_DATA_URL) || 'https://raw.githubusercontent.com/Xbro7788/ai-tick/main/data.json';
 const SIZES = ['s', 'm', 'l', 'xl'];
 const LIMIT = { s: 3, m: 4, l: 6, xl: 8 };
 const SIZE_NAME = { s: '小', m: '中', l: '大', xl: '整行' };
@@ -898,7 +902,7 @@ const DEFAULT_STATE = {
   ],
   watch: ['openai', 'google', 'anthropic', 'deepseek', 'alibaba'],
   region: 'all', tier: 'all', onlyWatch: false, savedOnly: false,
-  read: [], saved: [], theme: '', customData: null, lastRefresh: ''
+  read: [], saved: [], theme: '', customData: null, lastRefresh: '', lastAuto: '', lastError: '', lastUpdate: null, history: []
 };
 function loadState() {
   let raw = {};
@@ -913,6 +917,8 @@ function loadState() {
   st.watch = (Array.isArray(st.watch) ? st.watch : DEFAULT_STATE.watch).filter((v) => VENDOR[v]);
   st.read = Array.isArray(st.read) ? st.read.filter((x) => ITEM[x]) : [];
   st.saved = Array.isArray(st.saved) ? st.saved.filter((x) => ITEM[x]) : [];
+  st.history = Array.isArray(st.history) ? st.history.filter((h) => h && ITEM[h.id]).slice(0, 200) : [];
+  st.lastUpdate = st.lastUpdate && Array.isArray(st.lastUpdate.added) ? st.lastUpdate : null;
   if (['all', '国内', '海外'].indexOf(st.region) < 0) st.region = 'all';
   if (['all', 'official', 'thirdparty', 'rumor'].indexOf(st.tier) < 0) st.tier = 'all';
   if (st.theme !== 'dark' && st.theme !== 'light') st.theme = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
@@ -1140,7 +1146,7 @@ function renderOthers() {
 function renderFoot() {
   $('#foot').innerHTML = '<b>数据说明</b>：' + esc(data.note || '') + '<br>' +
     '数据是快照（截至 ' + esc(data.updatedAt) + '）。「限时免费 / 积分领取」里的起止时间以官方页面为准；标「第三方」「传闻」的条目请点开来源自行判断。<br>' +
-    '想更新？打开「拼图库 → 数据」，复制提示词发给我，我按你关注的厂商重新抓取并替换数据。';
+    '每天第一次打开会自动从远程拉取最新数据，拉不到就保留本地数据并提示；也可以随时点顶栏「刷新」手动拉一次。<br>想让我按你关注的厂商重抓？打开「拼图库 → 数据」复制提示词发给我。';
 }
 function renderAll(opts) {
   renderHero(); renderFilters(); renderPuzzle(opts); renderOthers(); renderFoot();
@@ -1192,6 +1198,7 @@ function openItem(id) {
   const it = ITEM[id];
   if (!it) return;
   if (state.read.indexOf(id) < 0) { state.read.push(id); save(); }
+  pushHistory(id); save();
   $$('.row[data-id="' + id + '"]').forEach((r) => r.classList.remove('unread'));
   const v = VENDOR[it.vendor] || { name: it.vendor };
   const t = TIERS[it.tier] || TIERS.thirdparty;
@@ -1298,7 +1305,7 @@ function libPresets() {
 }
 function libData() {
   return '<div class="d-sec"><div class="d-note info">' + esc(data.note || '') + '<br>当前数据：' + (state.customData ? '你导入的数据' : '内置数据') + '，截至 ' + esc(data.updatedAt) + '，共 ' + data.items.length + ' 条。</div></div>' +
-    '<div class="field"><label for="imp">导入新数据（JSON）</label><textarea id="imp" placeholder=\'{"updatedAt":"2026-12-15","vendors":[…],"items":[…]}\'></textarea><p>字段：items[].id / board / vendor / title / summary / date / type / url / source / tier（official | thirdparty | rumor）；权益类另加 cat / offer / start / end / howTo / condition / verifiedAt。</p></div>' +
+    '<div class="d-sec"><div class="d-note info">远程数据源：' + esc(DATA_URL) + '<br>每天第一次打开自动拉取一次；拉取失败会保留本地数据并在顶部给出提示。</div></div>' + '<div class="field"><label for="imp">导入新数据（JSON）</label><textarea id="imp" placeholder=\'{"updatedAt":"2026-12-15","vendors":[…],"items":[…]}\'></textarea><p>字段：items[].id / board / vendor / title / summary / date / type / url / source / tier（official | thirdparty | rumor）；权益类另加 cat / offer / start / end / howTo / condition / verifiedAt。</p></div>' +
     '<div class="row-btns"><button class="btn sm" type="button" data-act="import">导入并应用</button><button class="btn ghost sm" type="button" data-act="import-file">' + icon('upload') + '选择 JSON 文件</button><button class="btn ghost sm" type="button" data-act="reset-data">恢复内置数据</button><input type="file" id="fileInput" accept="application/json,.json" hidden></div>' +
     '<div class="field"><label>备份与更新</label><p>导出当前拼图与关注列表（JSON）；或者复制一段提示词发给我，我按你关注的厂商重新抓取数据。</p></div>' +
     '<div class="row-btns"><button class="btn ghost sm" type="button" data-act="export-config">' + icon('download') + '导出我的拼图</button><button class="btn ghost sm" type="button" data-act="copy-prompt">' + icon('copy') + '复制更新提示词</button></div>';
@@ -1381,19 +1388,115 @@ function staleDays() {
 function freshnessTail() {
   const days = staleDays();
   const last = state.lastRefresh ? fmtTime(state.lastRefresh) : '';
-  return (days > 0 ? ' <span class="stale">（已过期 ' + days + ' 天）</span>' : '') +
+  let s = (days > 0 ? ' <span class="stale">（已过期 ' + days + ' 天）</span>' : '') +
     (last ? ' · 上次刷新 <b class="num">' + last + '</b>' : '');
+  if (state.lastError) s += ' · <span class="stale">更新失败：' + esc(state.lastError) + '</span>';
+  const lu = state.lastUpdate;
+  if (lu && (lu.added || []).length) s += ' · <button class="link-btn" type="button" data-act="open-update">本次新增 ' + lu.added.length + ' 条</button>';
+  return s;
 }
-function doRefresh() {
+async function doRefresh() {
   const btn = $('#btnRefresh');
-  if (btn) { btn.classList.add('spin'); setTimeout(() => btn.classList.remove('spin'), 700); }
+  if (btn) { btn.classList.add('spin'); setTimeout(function () { btn.classList.remove('spin'); }, 900); }
+  const r = await fetchRemote();
   state.lastRefresh = new Date().toISOString();
-  save();
-  renderAll();
-  const days = staleDays();
-  if (days > 0) toast('已刷新 · 数据更新于 ' + data.updatedAt + '（' + days + ' 天前）', { label: '复制更新提示词', fn: copyPrompt });
-  else toast('已刷新 · 数据更新于 ' + data.updatedAt);
+  if (r.ok) {
+    state.lastError = ''; state.lastAuto = ymd(new Date()); rememberUpdate(r);
+    save(); renderAll();
+    toast('已更新 · 新增 ' + r.added.length + ' 条' + (r.skipped.length ? '，' + r.skipped.length + ' 个来源加载失败已跳过' : ''), { label: '查看', fn: function () { openUpdateResult(state.lastUpdate); } });
+  } else {
+    state.lastError = r.error;
+    save(); renderAll();
+    toast((r.stale ? r.error : '更新失败：' + r.error) + ' · 已保留本地数据（更新于 ' + data.updatedAt + '）', { label: '重试', fn: doRefresh });
+  }
 }
+
+async function fetchRemote() {
+  if (!DATA_URL) return { ok: false, error: '未配置远程数据源' };
+  const url = DATA_URL + (DATA_URL.indexOf('?') >= 0 ? '&' : '?') + 't=' + Date.now();
+  const ctl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+  const timer = ctl ? setTimeout(function () { ctl.abort(); }, 15000) : null;
+  try {
+    const res = await fetch(url, ctl ? { cache: 'no-store', signal: ctl.signal } : { cache: 'no-store' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const d = normalizeData(await res.json());
+    if (d.updatedAt && data.updatedAt && d.updatedAt < data.updatedAt) {
+      return { ok: false, stale: true, error: '远程数据（' + d.updatedAt + '）不比本地新' };
+    }
+    const oldIds = {};
+    data.items.forEach(function (i) { oldIds[i.id] = 1; });
+    const added = d.items.filter(function (i) { return !oldIds[i.id]; }).map(function (i) { return i.id; });
+    data = d; state.customData = d; reindex();
+    state.boards = state.boards.filter(function (b) { return isBoardId(b.id); });
+    state.watch = state.watch.filter(function (v) { return VENDOR[v]; });
+    state.read = state.read.filter(function (x) { return ITEM[x]; });
+    state.saved = state.saved.filter(function (x) { return ITEM[x]; });
+    state.history = (state.history || []).filter(function (h) { return h && ITEM[h.id]; });
+    return { ok: true, added: added, skipped: d.skipped || [], updatedAt: d.updatedAt, generatedAt: d.generatedAt };
+  } catch (e) {
+    const msg = (e && e.name === 'AbortError') ? '请求超时' : String((e && e.message) || e);
+    return { ok: false, error: msg };
+  } finally { if (timer) clearTimeout(timer); }
+}
+function rememberUpdate(r) {
+  state.lastUpdate = {
+    at: new Date().toISOString(), updatedAt: r.updatedAt, generatedAt: r.generatedAt,
+    added: (r.added || []).slice(0, 60), skipped: (r.skipped || []).slice(0, 30)
+  };
+}
+function updateResultHTML(r) {
+  r = r || {};
+  const added = (r.added || []).map(function (id) { return ITEM[id]; }).filter(Boolean);
+  const sk = Array.isArray(r.skipped) ? r.skipped : [];
+  let h = '<div class="d-meta"><span class="chip mute">数据更新于 ' + esc(r.updatedAt || data.updatedAt) + '</span>' +
+    (r.generatedAt ? '<span class="chip mute">抓取于 ' + esc(String(r.generatedAt).replace('T', ' ').slice(0, 16)) + '</span>' : '') +
+    '<span class="chip ok">新增 ' + added.length + ' 条</span></div>';
+  h += '<div class="d-sec"><h4>本次搜到的新条目</h4>' +
+    (added.length ? '<div class="bd-list">' + added.map(rowHTML).join('') + '</div>' : '<div class="d-note info">这次没有搜到新条目。</div>') + '</div>';
+  if (sk.length) {
+    h += '<div class="d-sec"><h4>加载失败、已跳过的来源（' + sk.length + '）</h4><div class="d-note">' +
+      sk.map(function (s) {
+        const name = (s && (s.source || s.url)) ? (s.source || s.url) : '未知来源';
+        return esc(name + (s && s.reason ? '：' + s.reason : ''));
+      }).join('<br>') + '</div></div>';
+  }
+  return h;
+}
+function openUpdateResult(r) { openSheet('本次更新', updateResultHTML(r)); }
+function pushHistory(id) {
+  if (!ITEM[id]) return;
+  const h = (state.history || []).filter(function (x) { return x && x.id !== id; });
+  h.unshift({ id: id, t: new Date().toISOString() });
+  state.history = h.slice(0, 200);
+}
+function openHistory() {
+  const list = (state.history || []).filter(function (h) { return h && ITEM[h.id]; });
+  let html = '<div class="d-meta"><span class="chip mute">最近 ' + list.length + ' 条</span></div><div class="bd-list">' +
+    (list.length ? list.map(function (h) {
+      const it = ITEM[h.id];
+      const v = VENDOR[it.vendor] || { name: it.vendor };
+      return '<button class="row" type="button" data-act="open" data-id="' + esc(it.id) + '">' +
+        '<span class="r-date">' + esc(fmtTime(h.t)) + '</span>' +
+        '<span class="r-main"><span class="r-title">' + esc(it.title) + '</span><span class="r-meta">' + esc(v.name) + '<em>·</em>' + esc(it.type || '') + '</span></span>' +
+        '<span class="r-side">' + (it.tier !== 'official' ? '<span class="tier ' + esc(it.tier) + '">' + esc(TIERS[it.tier] ? TIERS[it.tier].short : it.tier) + '</span>' : '') + '</span></button>';
+    }).join('') : '<div class="b-empty">还没有观看记录。点开任意条目就会记在这里。</div>') + '</div>';
+  if (list.length) html += '<div class="d-actions"><button class="btn ghost block" type="button" data-act="clear-history">清空观看记录</button></div>';
+  openSheet('观看记录', html);
+}
+async function autoUpdate() {
+  const today = ymd(new Date());
+  if (state.lastAuto === today) return;
+  const r = await fetchRemote();
+  if (r.ok) {
+    state.lastAuto = today; state.lastError = ''; rememberUpdate(r);
+    save(); renderAll();
+    toast('今日已自动更新 · 新增 ' + r.added.length + ' 条', { label: '查看', fn: function () { openUpdateResult(state.lastUpdate); } });
+  } else {
+    state.lastError = r.error; save(); renderAll();
+    toast('未能加载最新数据：' + r.error + ' · 当前是 ' + data.updatedAt + ' 的本地数据');
+  }
+}
+
 
 /* ---------- 数据导入导出 ---------- */
 function normalizeData(obj) {
@@ -1407,7 +1510,7 @@ function normalizeData(obj) {
     if (!TIERS[out.tier]) out.tier = 'thirdparty';
     return out;
   });
-  return { updatedAt: obj.updatedAt || ymd(new Date()), note: obj.note || BUILTIN.note, highlights: Array.isArray(obj.highlights) ? obj.highlights : [], vendors: vendors, items: items };
+  return { updatedAt: obj.updatedAt || ymd(new Date()), note: obj.note || BUILTIN.note, highlights: Array.isArray(obj.highlights) ? obj.highlights : [], vendors: vendors, items: items, skipped: Array.isArray(obj.skipped) ? obj.skipped : [], generatedAt: obj.generatedAt || '' };
 }
 function importData() {
   const ta = $('#imp');
@@ -1510,6 +1613,9 @@ function onClick(e) {
     case 'export-config': exportConfig(); break;
     case 'copy-prompt': copyPrompt(); break;
     case 'refresh': doRefresh(); break;
+    case 'history': openHistory(); break;
+    case 'clear-history': state.history = []; save(); openHistory(); toast('已清空观看记录'); break;
+    case 'open-update': openUpdateResult(state.lastUpdate || {}); break;
     case 'clear-filters': clearFilters(); break;
     case 'toast-action': { const fn = toastFn; toastFn = null; $('#toast').classList.remove('show'); if (fn) fn(); break; }
   }
@@ -1613,6 +1719,7 @@ window.addEventListener('scroll', () => { $('#topbar').classList.toggle('is-scro
 if (!state.lastRefresh) { state.lastRefresh = new Date().toISOString(); save(); }
 applyTheme();
 renderAll({ stagger: true });
+if (DATA_URL) autoUpdate();
 })();
 </script>
 </body>
