@@ -861,8 +861,13 @@ const icon = (n, cls) => '<svg' + (cls ? ' class="' + cls + '"' : '') + ' viewBo
 
 /* ================= 常量 ================= */
 const STORE_KEY = 'ai-puzzle.v1';
-const DATA_URL = (typeof window !== 'undefined' && window.AI_TICK_DATA_URL) || 'https://raw.githubusercontent.com/Xbro7788/ai-tick/main/data.json';
-const VERSION_URL = (typeof window !== 'undefined' && window.AI_TICK_VERSION_URL) || 'https://raw.githubusercontent.com/Xbro7788/ai-tick/main/version.json';
+/* 远程文件：GitHub 原始地址为主，另加两个 jsDelivr 镜像；请求时并发，谁先返回用谁 */
+const REPO_RAW = 'https://raw.githubusercontent.com/Xbro7788/ai-tick/main/';
+const REPO_CDN = ['https://cdn.jsdelivr.net/gh/Xbro7788/ai-tick@main/', 'https://fastly.jsdelivr.net/gh/Xbro7788/ai-tick@main/'];
+const DATA_URL = (typeof window !== 'undefined' && window.AI_TICK_DATA_URL) || (REPO_RAW + 'data.json');
+const VERSION_URL = (typeof window !== 'undefined' && window.AI_TICK_VERSION_URL) || (REPO_RAW + 'version.json');
+const DATA_URLS = (typeof window !== 'undefined' && window.AI_TICK_DATA_URL) ? [window.AI_TICK_DATA_URL] : [REPO_RAW + 'data.json'].concat(REPO_CDN.map((p) => p + 'data.json'));
+const VERSION_URLS = (typeof window !== 'undefined' && window.AI_TICK_VERSION_URL) ? [window.AI_TICK_VERSION_URL] : [REPO_RAW + 'version.json'].concat(REPO_CDN.map((p) => p + 'version.json'));
 const SIZES = ['s', 'm', 'l', 'xl'];
 const LIMIT = { s: 3, m: 4, l: 6, xl: 8 };
 const SIZE_NAME = { s: '小', m: '中', l: '大', xl: '整行' };
@@ -1426,18 +1431,50 @@ async function doRefresh() {
   }
 }
 
+/* 并发请求多个地址，取第一个成功返回的 JSON */
+function fetchJson(urls, ms) {
+  return new Promise(function (resolve, reject) {
+    let left = urls.length, done = false, lastErr = '没有可用地址';
+    const ctls = [];
+    const timer = setTimeout(function () { fail('请求超时'); }, ms);
+    function abortAll() { ctls.forEach(function (c) { try { c.abort(); } catch (_) { } }); }
+    function fail(msg) { if (done) return; done = true; clearTimeout(timer); abortAll(); reject(new Error(msg)); }
+    urls.forEach(function (u) {
+      const ctl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      if (ctl) ctls.push(ctl);
+      fetch(u + (u.indexOf('?') >= 0 ? '&' : '?') + 't=' + Date.now(), ctl ? { cache: 'no-store', signal: ctl.signal } : { cache: 'no-store' })
+        .then(function (res) { if (!res.ok) throw new Error('HTTP ' + res.status); return res.json(); })
+        .then(function (j) {
+          if (done) return;
+          done = true; clearTimeout(timer); abortAll();
+          resolve({ json: j, url: u });
+        })
+        .catch(function (e) {
+          lastErr = String((e && e.message) || e);
+          if (--left === 0) fail(lastErr);
+        });
+    });
+  });
+}
 async function fetchRemote() {
-  if (!DATA_URL) return { ok: false, error: '未配置远程数据源' };
-  const url = DATA_URL + (DATA_URL.indexOf('?') >= 0 ? '&' : '?') + 't=' + Date.now();
-  const ctl = typeof AbortController !== 'undefined' ? new AbortController() : null;
-  const timer = ctl ? setTimeout(function () { ctl.abort(); }, 15000) : null;
+  if (!DATA_URLS.length) return { ok: false, error: '未配置远程数据源' };
+  let d;
   try {
-    const res = await fetch(url, ctl ? { cache: 'no-store', signal: ctl.signal } : { cache: 'no-store' });
-    if (!res.ok) throw new Error('HTTP ' + res.status);
-    const d = normalizeData(await res.json());
-    if (d.updatedAt && data.updatedAt && d.updatedAt < data.updatedAt) {
-      return { ok: false, stale: true, error: '远程数据（' + d.updatedAt + '）不比本地新' };
+    const r = await fetchJson(DATA_URLS, 20000);
+    d = normalizeData(r.json);
+    if (d.updatedAt && data.updatedAt && d.updatedAt < data.updatedAt && r.url !== DATA_URL) {
+      /* 镜像可能还缓存着旧版本，回源再确认一次 */
+      try {
+        const d2 = normalizeData((await fetchJson([DATA_URL], 15000)).json);
+        if (!d2.updatedAt || !data.updatedAt || d2.updatedAt >= data.updatedAt) d = d2;
+      } catch (_) { }
     }
+  } catch (e) {
+    return { ok: false, error: String((e && e.message) || e) };
+  }
+  if (d.updatedAt && data.updatedAt && d.updatedAt < data.updatedAt) {
+    return { ok: false, stale: true, error: '远程数据（' + d.updatedAt + '）不比本地新' };
+  }
     const oldIds = {};
     data.items.forEach(function (i) { oldIds[i.id] = 1; });
     const added = d.items.filter(function (i) { return !oldIds[i.id]; }).map(function (i) { return i.id; });
@@ -1447,11 +1484,7 @@ async function fetchRemote() {
     state.read = state.read.filter(function (x) { return ITEM[x]; });
     state.saved = state.saved.filter(function (x) { return ITEM[x]; });
     state.history = (state.history || []).filter(function (h) { return h && ITEM[h.id]; });
-    return { ok: true, added: added, skipped: d.skipped || [], updatedAt: d.updatedAt, generatedAt: d.generatedAt };
-  } catch (e) {
-    const msg = (e && e.name === 'AbortError') ? '请求超时' : String((e && e.message) || e);
-    return { ok: false, error: msg };
-  } finally { if (timer) clearTimeout(timer); }
+  return { ok: true, added: added, skipped: d.skipped || [], updatedAt: d.updatedAt, generatedAt: d.generatedAt };
 }
 function rememberUpdate(r) {
   state.lastUpdate = {
@@ -1516,40 +1549,52 @@ async function autoUpdate() {
 const APP = (typeof window !== 'undefined' && window.AITick) ? window.AITick : null;
 async function checkUpdate(manual) {
   if (!APP) { if (manual) toast('浏览器版不需要更新，刷新页面即可'); return false; }
+  if (manual) toast('正在检查更新…');
   try {
-    const res = await fetch(VERSION_URL + (VERSION_URL.indexOf('?') >= 0 ? '&' : '?') + 't=' + Date.now(), { cache: 'no-store' });
-    if (!res.ok) throw new Error('HTTP ' + res.status);
-    const v = await res.json();
+    const v = (await fetchJson(VERSION_URLS, 20000)).json;
     if (v && v.versionCode > APP.versionCode()) { openUpdateDialog(v); return true; }
     if (manual) toast('已是最新版本 ' + APP.versionName());
     return false;
   } catch (e) {
-    if (manual) toast('检查更新失败：' + ((e && e.message) || e));
+    const msg = String((e && e.message) || e);
+    if (manual) toast('检查更新失败：' + msg, { label: '重试', fn: function () { checkUpdate(true); } });
+    else toast('未能检查应用更新：' + msg, { label: '重试', fn: function () { checkUpdate(false); } });
     return false;
   }
 }
+function updateUrls(v) {
+  const list = Array.isArray(v.apkUrls) && v.apkUrls.length ? v.apkUrls.slice() : (v.apkUrl ? [v.apkUrl] : []);
+  return list.filter(function (u) { return typeof u === 'string' && /^https?:\/\//.test(u); });
+}
 function openUpdateDialog(v) {
+  const urls = updateUrls(v);
   const h = '<div class="d-meta"><span class="chip ok">新版本 ' + esc(v.versionName || v.versionCode) + '</span>' +
     '<span class="chip mute">当前 ' + esc(APP ? APP.versionName() : '') + '</span></div>' +
     '<div class="d-sec"><h4>更新内容</h4><div class="d-note info">' + esc(v.notes || '暂无说明').replace(/\n/g, '<br>') + '</div></div>' +
     '<div class="d-sec" id="updBox" hidden><div class="period-track"><i style="width:0%"></i></div><p class="sec-hint" id="updHint" style="padding-top:8px">准备下载…</p></div>' +
-    '<div class="d-actions"><button class="btn block" type="button" data-act="app-update" data-url="' + esc(v.apkUrl || '') + '">立即更新</button>' +
+    '<div class="d-actions">' +
+    (urls.length ? '<button class="btn block" type="button" data-act="app-update" data-urls="' + esc(urls.join('|')) + '">立即更新</button>' : '') +
+    (v.pageUrl ? '<a class="btn ghost block" href="' + esc(v.pageUrl) + '" target="_blank" rel="noopener">用浏览器下载</a>' : '') +
     '<button class="btn ghost block" type="button" data-act="close">稍后再说</button></div>';
   openSheet('发现新版本', h);
 }
-function startAppUpdate(url) {
-  if (!APP || !url) return;
+function startAppUpdate(urls) {
+  if (!APP || !urls || !urls.length) return;
   const box = $('#updBox');
   if (box) box.hidden = false;
   const bar = box ? box.querySelector('.period-track i') : null;
   const hint = $('#updHint');
-  APP.install(url);
+  if (hint) hint.textContent = '正在下载…';
+  APP.install(urls.length > 1 ? urls.join('|') : urls[0]);
   const timer = setInterval(function () {
     const st = APP.state(), p = APP.progress();
     if (bar) bar.style.width = p + '%';
     if (st === 'downloading') { if (hint) hint.textContent = '正在下载 ' + p + '%'; }
     else if (st === 'ready') { clearInterval(timer); if (hint) hint.textContent = '下载完成，正在打开安装程序…'; }
-    else if (st === 'error') { clearInterval(timer); if (hint) hint.textContent = '更新失败：' + APP.error(); }
+    else if (st === 'error') {
+      clearInterval(timer);
+      if (hint) hint.innerHTML = '更新失败：' + esc(APP.error()) + '<br>可以再点「立即更新」重试，或改用浏览器下载。';
+    }
   }, 300);
 }
 
@@ -1674,7 +1719,7 @@ function onClick(e) {
     case 'clear-history': state.history = []; save(); openHistory(); toast('已清空观看记录'); break;
     case 'open-update': openUpdateResult(state.lastUpdate || {}); break;
     case 'check-update': checkUpdate(true); break;
-    case 'app-update': startAppUpdate(t.dataset.url); break;
+    case 'app-update': startAppUpdate((t.dataset.urls || '').split('|').filter(Boolean)); break;
     case 'clear-filters': clearFilters(); break;
     case 'toast-action': { const fn = toastFn; toastFn = null; $('#toast').classList.remove('show'); if (fn) fn(); break; }
   }
@@ -1779,7 +1824,7 @@ if (!state.lastRefresh) { state.lastRefresh = new Date().toISOString(); save(); 
 applyTheme();
 renderAll({ stagger: true });
 if (DATA_URL) autoUpdate();
-if (APP) { const today = ymd(new Date()); if (state.lastUpdateCheck !== today) { state.lastUpdateCheck = today; save(); checkUpdate(false); } }
+if (APP) checkUpdate(false);
 })();
 </script>
 </body>
