@@ -105,7 +105,7 @@ svg{display:block}
 
 /* ---------- 环境光：极淡，不抢内容 ---------- */
 .ambient{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
-.ambient i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55;will-change:transform}
+.ambient i{position:absolute;border-radius:50%;opacity:.62}
 .ambient i:nth-child(1){width:560px;height:560px;left:-180px;top:-220px;background:radial-gradient(circle,#D3E6FF,transparent 68%);animation:drift1 26s var(--ease-in) infinite alternate}
 .ambient i:nth-child(2){width:520px;height:520px;right:-200px;top:8%;background:radial-gradient(circle,#DDF2E6,transparent 68%);animation:drift2 32s var(--ease-in) infinite alternate}
 .ambient i:nth-child(3){width:620px;height:620px;left:28%;bottom:-320px;background:radial-gradient(circle,#F6EBD8,transparent 68%);animation:drift3 38s var(--ease-in) infinite alternate}
@@ -493,7 +493,16 @@ section{scroll-margin-top:84px}
   .board[data-size="l"],.board[data-size="xl"]{grid-column:span 6}
 }
 @media (max-width:760px){
-  .topbar{padding:8px 10px 0}
+  .topbar{position:static;padding:8px 10px 0}
+  .ambient i,.ambient i:nth-child(1),.ambient i:nth-child(2),.ambient i:nth-child(3){animation:none}
+  .r-bar i::after{display:none}
+  .topbar-in,.search-panel,.sheet,.drawer{-webkit-backdrop-filter:none;backdrop-filter:none}
+  .topbar-in{background:rgba(250,250,250,.95)}
+  [data-theme="dark"] .topbar-in{background:rgba(30,30,32,.95)}
+  .sheet,.drawer{background:rgba(250,250,250,.98)}
+  [data-theme="dark"] .sheet,[data-theme="dark"] .drawer{background:rgba(30,30,32,.98)}
+  .search-panel{background:rgba(250,250,250,.98)}
+  [data-theme="dark"] .search-panel{background:rgba(30,30,32,.98)}
   .brand-text small{display:none}
   .search{max-width:none}
   .search:focus-within{max-width:none}
@@ -515,14 +524,18 @@ section{scroll-margin-top:84px}
   .search-panel{left:-60px;right:-60px;min-width:0}
 }
 @media (max-width:560px){
-  .topbar-in{flex-wrap:wrap;border-radius:22px;row-gap:8px}
+  .topbar-in{flex-wrap:wrap;border-radius:22px;row-gap:8px;padding:6px 8px 6px 10px}
+  .top-actions{gap:2px}
+  .top-actions .btn,.top-actions .icon-btn{width:32px;height:32px;padding:0}
+  .brand-text b{font-size:14px}
   .search{order:3;flex:1 0 100%;max-width:none;margin-left:0}
   .search-panel{left:0;right:0}
 }
+@media (max-width:340px){.brand-text{display:none}}
 @media (hover:none){.b-tools{opacity:1}}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;scroll-behavior:auto !important}
-  .ambient i{animation:none}
+  .ambient i,.ambient i:nth-child(1),.ambient i:nth-child(2),.ambient i:nth-child(3){animation:none}
   .r-bar i::after{display:none}
 }
 </style>
@@ -1371,6 +1384,7 @@ function applyTheme() {
   document.documentElement.setAttribute('data-theme', state.theme);
   $('#btnTheme').innerHTML = icon(state.theme === 'dark' ? 'sun' : 'moon');
   $('#btnTheme').setAttribute('aria-label', state.theme === 'dark' ? '切到浅色' : '切到深色');
+  if (APP && APP.setThemeColor) APP.setThemeColor(state.theme === 'dark' ? '#0E0E10' : '#F0F1F2');
 }
 
 /* ---------- 刷新与时间戳 ---------- */

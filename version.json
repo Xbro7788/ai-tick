@@ -1,7 +1,7 @@
 {
-  "versionCode": 2,
-  "versionName": "1.1",
-  "apkUrl": "https://github.com/Xbro7788/ai-tick/releases/download/v1.1/ai-tick-1.1.apk",
-  "notes": "首个支持应用内更新的版本。\n· 每天第一次打开自动拉取最新数据\n· 更新后列出新增条目与加载失败的来源\n· 新增观看记录",
+  "versionCode": 3,
+  "versionName": "1.2",
+  "apkUrl": "https://github.com/Xbro7788/ai-tick/releases/download/v1.2/ai-tick-1.2.apk",
+  "notes": "手机端体验优化\n· 顶栏不再吸顶，改为随页面滚动\n· 页面内容避开系统状态栏与导航栏\n· 关闭手机端的环境光动画与毛玻璃模糊，滚动更流畅\n· 状态栏图标随深浅色主题自动切换",
   "updatedAt": "2026-12-08"
 }
