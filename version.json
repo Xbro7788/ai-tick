@@ -1,7 +1,13 @@
 {
-  "versionCode": 3,
-  "versionName": "1.2",
-  "apkUrl": "https://github.com/Xbro7788/ai-tick/releases/download/v1.2/ai-tick-1.2.apk",
-  "notes": "手机端体验优化\n· 顶栏不再吸顶，改为随页面滚动\n· 页面内容避开系统状态栏与导航栏\n· 关闭手机端的环境光动画与毛玻璃模糊，滚动更流畅\n· 状态栏图标随深浅色主题自动切换",
+  "versionCode": 4,
+  "versionName": "1.3",
+  "apkUrl": "https://cdn.jsdelivr.net/gh/Xbro7788/ai-tick@c0fc8de7ddce6ac638262aba34726a7903ecc7dd/apk/ai-tick-1.3.apk",
+  "apkUrls": [
+    "https://cdn.jsdelivr.net/gh/Xbro7788/ai-tick@c0fc8de7ddce6ac638262aba34726a7903ecc7dd/apk/ai-tick-1.3.apk",
+    "https://fastly.jsdelivr.net/gh/Xbro7788/ai-tick@c0fc8de7ddce6ac638262aba34726a7903ecc7dd/apk/ai-tick-1.3.apk",
+    "https://github.com/Xbro7788/ai-tick/releases/download/v1.3/ai-tick-1.3.apk"
+  ],
+  "pageUrl": "https://github.com/Xbro7788/ai-tick/releases/tag/v1.3",
+  "notes": "更新推送修复\n· 每次打开应用都会检查新版本（原来每天只查一次，容易错过）\n· 版本信息与数据包并发请求多个镜像，取最快的一个\n· 安装包支持多个下载地址自动切换\n· 更新失败时可改用浏览器下载",
   "updatedAt": "2026-12-08"
 }
