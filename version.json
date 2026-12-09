@@ -5,7 +5,8 @@
   "apkUrls": [
     "https://cdn.jsdelivr.net/gh/Xbro7788/ai-tick@f7baf3ae8239fc35f325283242ab10c3ff2719ab/apk/ai-tick-1.4.apk",
     "https://fastly.jsdelivr.net/gh/Xbro7788/ai-tick@f7baf3ae8239fc35f325283242ab10c3ff2719ab/apk/ai-tick-1.4.apk",
-    "https://github.com/Xbro7788/ai-tick/releases/download/v1.4/ai-tick-1.4.apk"
+    "https://github.com/Xbro7788/ai-tick/releases/download/v1.4/ai-tick-1.4.apk",
+    "https://gh-proxy.com/https://github.com/Xbro7788/ai-tick/releases/download/v1.4/ai-tick-1.4.apk"
   ],
   "pageUrl": "https://github.com/Xbro7788/ai-tick/releases/tag/v1.4",
   "notes": "遮挡修复与液态玻璃\n· 顶栏与详情页返回按钮不再被系统状态栏压住\n· 背景改为彩色弥散光，卡片与浮层玻璃化\n· 新增滑块、数字滚动、进度条、滚动进度线与进场动效",
