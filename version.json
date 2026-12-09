@@ -1,14 +1,14 @@
 {
-  "versionCode": 5,
-  "versionName": "1.4",
-  "apkUrl": "https://cdn.jsdelivr.net/gh/Xbro7788/ai-tick@f7baf3ae8239fc35f325283242ab10c3ff2719ab/apk/ai-tick-1.4.apk",
+  "versionCode": 6,
+  "versionName": "1.5",
+  "apkUrl": "https://cdn.jsdelivr.net/gh/Xbro7788/ai-tick@350e8d3327090ca6c0fd5c956c50f9e60fe9499a/apk/ai-tick-1.5.apk",
   "apkUrls": [
-    "https://cdn.jsdelivr.net/gh/Xbro7788/ai-tick@f7baf3ae8239fc35f325283242ab10c3ff2719ab/apk/ai-tick-1.4.apk",
-    "https://fastly.jsdelivr.net/gh/Xbro7788/ai-tick@f7baf3ae8239fc35f325283242ab10c3ff2719ab/apk/ai-tick-1.4.apk",
-    "https://github.com/Xbro7788/ai-tick/releases/download/v1.4/ai-tick-1.4.apk",
-    "https://gh-proxy.com/https://github.com/Xbro7788/ai-tick/releases/download/v1.4/ai-tick-1.4.apk"
+    "https://cdn.jsdelivr.net/gh/Xbro7788/ai-tick@350e8d3327090ca6c0fd5c956c50f9e60fe9499a/apk/ai-tick-1.5.apk",
+    "https://fastly.jsdelivr.net/gh/Xbro7788/ai-tick@350e8d3327090ca6c0fd5c956c50f9e60fe9499a/apk/ai-tick-1.5.apk",
+    "https://github.com/Xbro7788/ai-tick/releases/download/v1.5/ai-tick-1.5.apk",
+    "https://gh-proxy.com/https://github.com/Xbro7788/ai-tick/releases/download/v1.5/ai-tick-1.5.apk"
   ],
-  "pageUrl": "https://github.com/Xbro7788/ai-tick/releases/tag/v1.4",
-  "notes": "遮挡修复与液态玻璃\n· 顶栏与详情页返回按钮不再被系统状态栏压住\n· 背景改为彩色弥散光，卡片与浮层玻璃化\n· 新增滑块、数字滚动、进度条、滚动进度线与进场动效",
+  "pageUrl": "https://github.com/Xbro7788/ai-tick/releases/tag/v1.5",
+  "notes": "细节修复\n· 顶栏圆形按钮里的图标居中\n· 关掉系统默认的方形点击高亮，按住时改为圆角浅蓝底",
   "updatedAt": "2026-12-09"
 }
