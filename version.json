@@ -1,14 +1,14 @@
 {
-  "versionCode": 6,
-  "versionName": "1.5",
-  "apkUrl": "https://cdn.jsdelivr.net/gh/Xbro7788/ai-tick@350e8d3327090ca6c0fd5c956c50f9e60fe9499a/apk/ai-tick-1.5.apk",
+  "versionCode": 7,
+  "versionName": "1.6",
+  "apkUrl": "https://cdn.jsdelivr.net/gh/Xbro7788/ai-tick@6b9ab42e3a6deeef9283627343b5b8ebbd61358d/apk/ai-tick-1.6.apk",
   "apkUrls": [
-    "https://cdn.jsdelivr.net/gh/Xbro7788/ai-tick@350e8d3327090ca6c0fd5c956c50f9e60fe9499a/apk/ai-tick-1.5.apk",
-    "https://fastly.jsdelivr.net/gh/Xbro7788/ai-tick@350e8d3327090ca6c0fd5c956c50f9e60fe9499a/apk/ai-tick-1.5.apk",
-    "https://github.com/Xbro7788/ai-tick/releases/download/v1.5/ai-tick-1.5.apk",
-    "https://gh-proxy.com/https://github.com/Xbro7788/ai-tick/releases/download/v1.5/ai-tick-1.5.apk"
+    "https://cdn.jsdelivr.net/gh/Xbro7788/ai-tick@6b9ab42e3a6deeef9283627343b5b8ebbd61358d/apk/ai-tick-1.6.apk",
+    "https://fastly.jsdelivr.net/gh/Xbro7788/ai-tick@6b9ab42e3a6deeef9283627343b5b8ebbd61358d/apk/ai-tick-1.6.apk",
+    "https://github.com/Xbro7788/ai-tick/releases/download/v1.6/ai-tick-1.6.apk",
+    "https://gh-proxy.com/https://github.com/Xbro7788/ai-tick/releases/download/v1.6/ai-tick-1.6.apk"
   ],
-  "pageUrl": "https://github.com/Xbro7788/ai-tick/releases/tag/v1.5",
-  "notes": "细节修复\n· 顶栏圆形按钮里的图标居中\n· 关掉系统默认的方形点击高亮，按住时改为圆角浅蓝底",
+  "pageUrl": "https://github.com/Xbro7788/ai-tick/releases/tag/v1.6",
+  "notes": "修复应用内更新收不到推送\n· 版本清单与数据包改走原生网络请求（页面来自 file://，WebView 默认禁止跨源请求）\n· 回到前台、网络恢复、手动刷新时都会重新检查更新\n· 新增 gh-proxy 兜底地址；镜像缓存旧清单时回源再确认",
   "updatedAt": "2026-12-09"
 }
