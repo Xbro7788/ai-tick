@@ -926,8 +926,10 @@ const REPO_RAW = 'https://raw.githubusercontent.com/Xbro7788/ai-tick/main/';
 const REPO_CDN = ['https://cdn.jsdelivr.net/gh/Xbro7788/ai-tick@main/', 'https://fastly.jsdelivr.net/gh/Xbro7788/ai-tick@main/'];
 const DATA_URL = (typeof window !== 'undefined' && window.AI_TICK_DATA_URL) || (REPO_RAW + 'data.json');
 const VERSION_URL = (typeof window !== 'undefined' && window.AI_TICK_VERSION_URL) || (REPO_RAW + 'version.json');
-const DATA_URLS = (typeof window !== 'undefined' && window.AI_TICK_DATA_URL) ? [window.AI_TICK_DATA_URL] : [REPO_RAW + 'data.json'].concat(REPO_CDN.map((p) => p + 'data.json'));
-const VERSION_URLS = (typeof window !== 'undefined' && window.AI_TICK_VERSION_URL) ? [window.AI_TICK_VERSION_URL] : [REPO_RAW + 'version.json'].concat(REPO_CDN.map((p) => p + 'version.json'));
+/* 第三方代理兜底：原始地址与镜像都被拦时用 */
+const REPO_PROXY = 'https://gh-proxy.com/' + REPO_RAW;
+const DATA_URLS = (typeof window !== 'undefined' && window.AI_TICK_DATA_URL) ? [window.AI_TICK_DATA_URL] : [REPO_RAW + 'data.json'].concat(REPO_CDN.map((p) => p + 'data.json'), [REPO_PROXY + 'data.json']);
+const VERSION_URLS = (typeof window !== 'undefined' && window.AI_TICK_VERSION_URL) ? [window.AI_TICK_VERSION_URL] : [REPO_RAW + 'version.json'].concat(REPO_CDN.map((p) => p + 'version.json'), [REPO_PROXY + 'version.json']);
 const SIZES = ['s', 'm', 'l', 'xl'];
 const LIMIT = { s: 3, m: 4, l: 6, xl: 8 };
 const SIZE_NAME = { s: '小', m: '中', l: '大', xl: '整行' };
@@ -1543,10 +1545,12 @@ async function doRefresh() {
     save(); renderAll();
     toast((r.stale ? r.error : '更新失败：' + r.error) + ' · 已保留本地数据（更新于 ' + data.updatedAt + '）', { label: '重试', fn: doRefresh });
   }
+  /* 手动刷新时顺便查一次应用更新 */
+  if (APP) { lastCheckAt = 0; checkUpdateSoon(); }
 }
 
 /* 并发请求多个地址，取第一个成功返回的 JSON */
-function fetchJson(urls, ms) {
+function browserFetchJson(urls, ms) {
   return new Promise(function (resolve, reject) {
     let left = urls.length, done = false, lastErr = '没有可用地址';
     const ctls = [];
@@ -1569,6 +1573,36 @@ function fetchJson(urls, ms) {
         });
     });
   });
+}
+/* 应用内：走原生网络（页面来自 file://，WebView 默认禁止跨源请求），失败再退回浏览器请求 */
+function nativeFetchJson(urls, ms) {
+  return new Promise(function (resolve, reject) {
+    let finished = false, id = 0;
+    const t0 = Date.now();
+    /* 每次请求一个任务号：版本清单和数据包同时请求时各取各的结果 */
+    try { id = APP.startFetch(urls.join('|')); } catch (e) { reject(e); return; }
+    if (!id) { reject(new Error('原生请求未启动')); return; }
+    (function poll() {
+      if (finished) return;
+      let st = '';
+      try { st = APP.fetchState(id); } catch (e) { st = 'error'; }
+      if (st === 'done') {
+        finished = true;
+        try { resolve({ json: JSON.parse(APP.fetchText(id)), url: APP.fetchUrl(id) }); }
+        catch (e) { reject(new Error('返回内容不是 JSON')); }
+        return;
+      }
+      if (st === 'error') { finished = true; reject(new Error(APP.fetchError(id) || '请求失败')); return; }
+      if (Date.now() - t0 > ms) { finished = true; reject(new Error('请求超时')); return; }
+      setTimeout(poll, 250);
+    })();
+  });
+}
+function fetchJson(urls, ms) {
+  if (APP && typeof APP.startFetch === 'function') {
+    return nativeFetchJson(urls, ms + 4000).catch(function () { return browserFetchJson(urls, Math.min(ms, 8000)); });
+  }
+  return browserFetchJson(urls, ms);
 }
 async function fetchRemote() {
   if (!DATA_URLS.length) return { ok: false, error: '未配置远程数据源' };
@@ -1661,18 +1695,43 @@ async function autoUpdate() {
 
 /* ---------- 应用内更新（仅 APK 内可用） ---------- */
 const APP = (typeof window !== 'undefined' && window.AITick) ? window.AITick : null;
+let lastCheckAt = 0;
+let checkFailShown = false;
+/* 回到前台时再查一次（应用常驻后台不会重新加载页面），两分钟内不重复 */
+function checkUpdateSoon() {
+  if (!APP) return;
+  const now = Date.now();
+  if (now - lastCheckAt < 120000) return;
+  lastCheckAt = now;
+  checkUpdate(false);
+}
 async function checkUpdate(manual) {
   if (!APP) { if (manual) toast('浏览器版不需要更新，刷新页面即可'); return false; }
+  lastCheckAt = Date.now();
   if (manual) toast('正在检查更新…');
   try {
-    const v = (await fetchJson(VERSION_URLS, 20000)).json;
-    if (v && v.versionCode > APP.versionCode()) { openUpdateDialog(v); return true; }
+    let v = (await fetchJson(VERSION_URLS, 20000)).json;
+    if (!(v && v.versionCode > APP.versionCode()) && typeof window.AI_TICK_VERSION_URL === 'undefined') {
+      /* 镜像可能还缓存着旧清单：回源再确认一次 */
+      try {
+        const v2 = (await fetchJson([REPO_RAW + 'version.json'], 12000)).json;
+        if (v2 && v2.versionCode > APP.versionCode()) v = v2;
+      } catch (_) { }
+    }
+    if (v && v.versionCode > APP.versionCode()) {
+      if (sheet.classList.contains('open') || drawer.classList.contains('open')) {
+        toast('发现新版本 ' + (v.versionName || v.versionCode), { label: '更新', fn: function () { openUpdateDialog(v); } });
+      } else {
+        openUpdateDialog(v);
+      }
+      return true;
+    }
     if (manual) toast('已是最新版本 ' + APP.versionName());
     return false;
   } catch (e) {
     const msg = String((e && e.message) || e);
     if (manual) toast('检查更新失败：' + msg, { label: '重试', fn: function () { checkUpdate(true); } });
-    else toast('未能检查应用更新：' + msg, { label: '重试', fn: function () { checkUpdate(false); } });
+    else if (!checkFailShown) { checkFailShown = true; toast('未能检查应用更新：' + msg, { label: '重试', fn: function () { checkUpdate(false); } }); }
     return false;
   }
 }
@@ -1942,7 +2001,13 @@ syncIndicators();
 setTimeout(() => { document.body.classList.remove('boot'); }, 1500);
 window.addEventListener('resize', syncIndicators);
 if (DATA_URL) autoUpdate();
-if (APP) checkUpdate(false);
+if (APP) { lastCheckAt = Date.now(); checkUpdate(false); }
+/* 应用常驻后台不会重新加载页面：回到前台时再查一次 */
+document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') checkUpdateSoon(); });
+window.addEventListener('pageshow', function () { checkUpdateSoon(); });
+/* 断网时查不到，网络恢复后再补查一次 */
+window.addEventListener('online', function () { checkUpdateSoon(); });
+window.__aitickResume = function () { if (document.visibilityState !== 'hidden') checkUpdateSoon(); };
 })();
 </script>
 </body>
